@@ -73,8 +73,16 @@ await page.evaluate(() => document.fonts.ready);
 const big = await page.screenshot();
 await browser.close();
 for (const [f, s] of [['icon-512', 512], ['icon-192', 192], ['apple-touch-icon', 180], ['favicon-48', 48]]) await sharp(big).resize(s).png({ palette: true }).toFile(`public/${f}.png`);
-// favicon.ico is one PNG with a 22-byte header.
-const png = await sharp(big).resize(32).png().toBuffer();
-const head = Buffer.alloc(22);
-head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4); head[6] = 32; head[7] = 32; head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
-await writeFile('public/favicon.ico', Buffer.concat([head, png]));
+// favicon.ico holds three PNGs. Google asks for at least 48 x 48.
+const sizes = [16, 32, 48];
+const pngs = await Promise.all(sizes.map((s) => sharp(big).resize(s).png().toBuffer()));
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
+let at = head.length;
+sizes.forEach((s, i) => {
+  const o = 6 + 16 * i;
+  head[o] = s; head[o + 1] = s;
+  head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(pngs[i].length, o + 8); head.writeUInt32LE(at, o + 12);
+  at += pngs[i].length;
+});
+await writeFile('public/favicon.ico', Buffer.concat([head, ...pngs]));
