@@ -5,6 +5,9 @@ import type { Project } from '../data/projects';
 import type { QA } from '../data/faq';
 import { abs } from './url';
 
+// Google wants a time and a time zone with every date. India is 5 hours 30 minutes ahead of UTC.
+const stamp = (day: string) => `${day}T00:00:00+05:30`;
+
 const PERSON = abs('/#person');
 const WEBSITE = abs('/#website');
 
@@ -67,7 +70,7 @@ export const profilePage = (path: string, title: string) => ({
   '@id': abs(path) + '#page',
   url: abs(path),
   name: title,
-  dateModified: site.updated,
+  dateModified: stamp(site.updated),
   mainEntity: { '@id': PERSON },
   isPartOf: { '@id': WEBSITE },
 });
@@ -149,8 +152,8 @@ export const article = (a: { title: string; description: string; path: string; d
   headline: a.title,
   description: a.description,
   image: abs(a.image),
-  datePublished: a.date.toISOString().slice(0, 10),
-  dateModified: (a.updated ?? a.date).toISOString().slice(0, 10),
+  datePublished: stamp(a.date.toISOString().slice(0, 10)),
+  dateModified: stamp((a.updated ?? a.date).toISOString().slice(0, 10)),
   author: { '@id': PERSON },
   publisher: { '@id': PERSON },
   mainEntityOfPage: abs(a.path),
