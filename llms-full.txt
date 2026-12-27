@@ -2,7 +2,7 @@
 
 Ankit Kumar, known online as IdealAnkit, is a software developer and AI engineer from Bihar, India. Ankit works at Pashupatastra Solutions and builds full-stack web and mobile apps with React, React Native, Python, FastAPI and Node.js, along with AI features such as RAG search, tool-using agents and speech-to-text. Ankit holds a B.Tech in Computer Science and Engineering (2026, CGPA 8.79) from Purnea College of Engineering.
 
-Source: https://idealankit.me/. Updated 2026-12-27.
+Source: https://idealankit.me/. Updated 2026-12-28.
 
 ## Questions and answers
 
@@ -52,7 +52,7 @@ Ankit was in the top 1% of NPTEL Programming in Java (IIT Kharagpur, 2024), qual
 
 ### Where is Ankit based?
 
-Patna, Bihar, India. Ankit studied in Purnea, Bihar, and works with people anywhere online. The time zone is India Standard Time (UTC+5:30).
+Delhi NCR, India. Ankit is from Bihar, studied in Purnea, and works with people anywhere online. The time zone is India Standard Time (UTC+5:30).
 
 ### Which languages does Ankit speak?
 
