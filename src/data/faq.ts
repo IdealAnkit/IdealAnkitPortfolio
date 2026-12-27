@@ -16,7 +16,7 @@ export const faq: QA[] = [
   },
   {
     q: 'What does Ankit Kumar do?',
-    a: 'Ankit is a full-stack software developer who also builds AI features. Day-to-day work covers React and React Native screens, Python, FastAPI and Node.js services, databases, and deployment with Docker, Linux and Nginx.',
+    a: 'Ankit is a full-stack software developer who also builds AI features. Day-to-day work covers React and React Native screens, Python, FastAPI and Node.js services, databases, and deployment on Ubuntu servers with Docker and Nginx.',
     href: '/about/', cta: 'See the full journey',
     words: 'job work working role company employer pashupatastra current position occupation experience office resume cv kaam kya karte',
   },
@@ -34,9 +34,9 @@ export const faq: QA[] = [
   },
   {
     q: 'What is Ankit\'s tech stack?',
-    a: 'Front end: React, React Native, TypeScript and Tailwind CSS. Back end: Python, FastAPI, Node.js and Express. AI: RAG, tool calling, Gemini, LangChain, LangGraph, PyTorch and OpenCV. Data: PostgreSQL, pgvector, MongoDB and MySQL. Deployment: Docker, Linux, Nginx, GitHub Actions, Vercel and Render.',
+    a: 'Front end: React, React Native, TypeScript and Tailwind CSS. Back end: Python, FastAPI, Node.js and Express. AI: RAG, tool calling, Gemini, LangChain, LangGraph, PyTorch and OpenCV. Data: PostgreSQL, pgvector, MongoDB and MySQL. Deployment: Docker, AWS, Ubuntu Linux, Nginx, GitHub Actions, Vercel and Render.',
     href: '/#skills', cta: 'Walk through the skills',
-    words: 'skills skill technology technologies tools languages framework frameworks programming stack know react node python fastapi database docker typescript', home: true,
+    words: 'skills skill technology technologies tools languages framework frameworks programming stack know react node python fastapi database docker typescript aws amazon cloud ubuntu linux server deployment', home: true,
   },
   {
     q: 'Can I hire Ankit for a project?',
@@ -64,7 +64,7 @@ export const faq: QA[] = [
   },
   {
     q: 'What certifications does Ankit have?',
-    a: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate, NPTEL Programming in Java (top 1%), three CCNA courses from Cisco Networking Academy, full-stack web development training from NIELIT Patna (grade S), and IBM SkillsBuild badges in AI and web fundamentals.',
+    a: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate, NPTEL Programming in Java (top 1%), three CCNA courses from Cisco Networking Academy, full-stack web development training from NIELIT Patna (grade S), Cisco Python Essentials 1 and 2, and IBM SkillsBuild badges in AI and web fundamentals. The face recognition project also won third prize at the District Science Fair 2025 in Purnea.',
     href: '/about/#certificates', cta: 'See all certificates',
     words: 'certificate certificates certification certifications certified oracle cisco ccna nptel nielit ibm course courses credential',
   },

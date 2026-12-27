@@ -32,13 +32,13 @@ export const person = () => ({
   knowsAbout: [
     'Software development', 'Full-stack web development', 'Artificial intelligence', 'Machine learning', 'Generative AI',
     'Retrieval-augmented generation', 'AI agents', 'React', 'React Native', 'Python', 'FastAPI', 'Node.js', 'PostgreSQL',
-    'Computer vision', 'PyTorch', 'Docker',
+    'Computer vision', 'PyTorch', 'Docker', 'Amazon Web Services', 'Ubuntu Linux',
   ],
   hasOccupation: {
     '@type': 'Occupation',
     name: 'Software Developer',
     occupationLocation: { '@type': 'Country', name: 'India' },
-    skills: 'React, React Native, Python, FastAPI, Node.js, PostgreSQL, RAG, AI agents, PyTorch, Docker',
+    skills: 'React, React Native, Python, FastAPI, Node.js, PostgreSQL, RAG, AI agents, PyTorch, Docker, AWS, Ubuntu Linux',
   },
   hasCredential: certs.map((c) => ({
     '@type': 'EducationalOccupationalCredential',
@@ -47,6 +47,7 @@ export const person = () => ({
     recognizedBy: { '@type': 'Organization', name: c.issuer },
     ...(c.url ? { url: c.url } : {}),
   })),
+  award: 'Third prize, District Science Fair 2025, Purnea',
   sameAs: Object.values(site.social),
 });
 

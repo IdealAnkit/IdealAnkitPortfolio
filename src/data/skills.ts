@@ -97,7 +97,8 @@ export const coaches: Coach[] = [
     color: 'ink',
     skills: [
       { name: 'Docker', note: 'Packaging services at work' },
-      { name: 'Linux', note: 'Ubuntu servers at work' },
+      { name: 'AWS', note: 'Cloud servers and hosting' },
+      { name: 'Ubuntu Linux', note: 'The servers I deploy to at work' },
       { name: 'Nginx', note: 'Reverse proxy and SSL at work' },
       { name: 'GitHub Actions', note: 'Automatic builds, including this site' },
       { name: 'Vercel', note: 'Hosts four of the live projects', projects: ['cortexai-agent', 'erp-graph-explorer', 'mynotes'] },

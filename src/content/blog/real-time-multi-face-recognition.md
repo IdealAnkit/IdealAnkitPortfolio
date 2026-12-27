@@ -153,7 +153,7 @@ It reinforced the importance of combining **theory with engineering trade-offs**
 
 ## Conclusion
 
-Designing a real-time multi-face recognition system requires more than just a good model—it demands careful pipeline design, threshold tuning, and performance optimization. By combining **MTCNN and FaceNet**, I built a working system that took the top position at a district-level science fair.
+Designing a real-time multi-face recognition system requires more than just a good model—it demands careful pipeline design, threshold tuning, and performance optimization. By combining **MTCNN and FaceNet**, I built a working system. An early version of it won third prize at the District Science Fair 2025 in Purnea.
 
 ## What’s Next?
 

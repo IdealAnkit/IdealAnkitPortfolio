@@ -53,7 +53,7 @@ export const services: Service[] = [
     id: 'deploy',
     title: 'Deployment and server help',
     text: 'Your app works on your laptop. This gets it online with a domain and SSL.',
-    includes: ['Docker and Nginx setup', 'Automatic deploys from GitHub', 'Free hosting where it fits'],
+    includes: ['Docker and Nginx on Ubuntu servers', 'AWS, your own server or free hosting', 'Automatic deploys from GitHub'],
     inr: '₹3,000', usd: '$60', priceINR: 3000,
     proof: { slug: 'mynotes', label: 'See MyNotes' },
   },

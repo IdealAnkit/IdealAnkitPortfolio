@@ -189,7 +189,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/IdealAnkit/Multi-Face-Recognition-System',
     art: 'faces',
     summary:
-      'An attendance system that recognises several faces in one camera frame. It took the top position at a district-level science fair.',
+      'An attendance system that recognises several faces in one camera frame. An early version won third prize at the District Science Fair 2025 in Purnea.',
     problem:
       'Calling names takes minutes out of every class. A camera at the door can mark a whole group at once, if it copes with different angles and light.',
     how: [
@@ -202,6 +202,9 @@ export const projects: Project[] = [
       { title: 'Enrolled from many angles', text: 'Each person is saved in several poses, so a turned head still matches.' },
       { title: 'No retraining', text: 'Adding a person means storing new embeddings. The model itself does not change.' },
       { title: 'Threshold tuning', text: 'The match limit was tested to balance wrong matches against missed ones.' },
+      { title: 'The fifth design', text: 'Haar cascades, multi-angle capture, MediaPipe and dlib were tried first. MTCNN with FaceNet was the one that held up.' },
+      { title: 'Installs like normal software', text: 'It is packaged as a Windows app with a setup file, runs on a CPU or a GPU, and exports attendance as CSV.' },
+      { title: 'A college project', text: 'Built for semester 7 at Purnea College of Engineering and presented there with a teammate.' },
     ],
     keywords: ['face recognition attendance system', 'FaceNet', 'MTCNN', 'PyTorch computer vision'],
     post: 'real-time-multi-face-recognition',
@@ -230,6 +233,7 @@ export const projects: Project[] = [
     notes: [
       { title: 'Built for speed', text: 'The smallest YOLOv8 model keeps the delay low on ordinary hardware.' },
       { title: 'Events, not footage', text: 'Only confirmed events are saved, which keeps storage small.' },
+      { title: 'A college project', text: 'Made in the final year at Purnea College of Engineering, with a teammate contributing.' },
     ],
     keywords: ['YOLOv8 person detection', 'drone surveillance', 'OpenCV Flask streaming'],
     post: 'drone-based-intruder-detection-yolov8',
