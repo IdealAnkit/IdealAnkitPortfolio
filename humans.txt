@@ -1,0 +1,5 @@
+Made by: Ankit Kumar (IdealAnkit), Bihar, India
+Site: https://idealankit.me
+Contact: mrankitkumar1530@gmail.com
+Built with: Astro, TypeScript, SVG and plain CSS
+Font: Anek by Ek Type (SIL Open Font License)
