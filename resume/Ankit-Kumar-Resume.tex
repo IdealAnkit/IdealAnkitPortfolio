@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=0.48in,bottom=0.48in,left=0.52in,right=0.52in]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+\definecolor{linkblue}{RGB}{0,85,160}
+\hypersetup{pdftitle={Ankit Kumar, Software Developer: Resume},pdfauthor={Ankit Kumar},colorlinks=true,urlcolor=linkblue,linkcolor=linkblue}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\bfseries\normalsize}{}{0pt}{}[\vspace{1.5pt}\hrule\vspace{1pt}]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\newcommand{\resumeItem}[1]{\item \small{#1}}
+\newcommand{\projectHeading}[3]{\textbf{#1} \hfill {\small #3}\\[-1pt]\textit{\small #2}\vspace{-3pt}}
+\newcommand{\experienceHeading}[3]{\textbf{#1} \hfill {\small #3}\\[-1pt]\textit{\small #2}\vspace{-3pt}}
+
+\begin{document}
+\begin{center}
+    {\LARGE \textbf{ANKIT KUMAR}}\\[2pt]
+    {\small \textbf{SOFTWARE ENGINEER \textbar{} FULL-STACK \textbar{} BACKEND \textbar{} REAL-TIME SYSTEMS}}\\[3pt]
+    \small
+    \href{tel:+91-7903905731}{+91-7903905731} \textbar{}
+    \href{mailto:mrankitkumar1530@gmail.com}{mrankitkumar1530@gmail.com} \textbar{} Patna, Bihar\\[2pt]
+    \href{https://linkedin.com/in/IdealAnkit}{LinkedIn} \textbar{}
+    \href{https://github.com/IdealAnkit}{GitHub} \textbar{}
+    \href{https://idealankit.in/}{Portfolio} \textbar{}
+    \href{https://leetcode.com/u/IdealAnkit}{LeetCode}
+\end{center}
+\vspace{-2pt}
+
+\section{Summary}
+Software developer (B.Tech CSE 2026, CGPA 8.79) building full-stack web/mobile applications, REST and real-time APIs, and AI-integrated services. Hands-on with Python, JavaScript/TypeScript, React, Node.js, FastAPI, PostgreSQL, MongoDB, Docker, and Linux, with strong DSA, OOP, DBMS, and OS fundamentals.
+
+\section{Technical Skills}
+\textbf{Languages:} Python, JavaScript, TypeScript, Java, C++, C, SQL \\
+\textbf{Frontend \& Mobile:} React, React Native, Expo, HTML5, CSS3, Tailwind CSS, Vite, React Flow \\
+\textbf{Backend \& APIs:} FastAPI, Node.js, Express.js, Flask, REST APIs, WebSockets, SSE, Microservices, JWT \\
+\textbf{Databases \& Tools:} PostgreSQL, MongoDB, MySQL, SQLite, Git, GitHub, Docker, Linux, Vercel, Render \\
+\textbf{Core CS:} Data Structures \& Algorithms, OOP, DBMS, OS, Computer Networks, System Design
+
+\section{Experience}
+\experienceHeading{PASHUPATASTRA SOLUTIONS}{Software Developer}{Jun 2026 -- Present}
+\begin{itemize}
+    \resumeItem{Build and maintain full-stack web/mobile features with React, React Native, Node.js, Express, and FastAPI, integrating REST APIs with PostgreSQL- and MongoDB-backed services.}
+    \resumeItem{Developed a self-hosted Whisper speech-to-text service with REST transcription, WebSocket streaming, API-key authentication, audio validation, and Docker-based deployment.}
+    \resumeItem{Contributed to a microservice-based platform: API gateway, auth service with bcrypt, JWT, and role-based admin access, MongoDB/Mongoose models, logging, and Docker Compose.}
+\end{itemize}
+\experienceHeading{Department of Revenue and Land Reforms}{Technical Intern}{Dec 2025 -- Jan 2026}
+\begin{itemize}
+    \resumeItem{Supported land/revenue IT workflows, data handling, and digital governance processes.}
+\end{itemize}
+\experienceHeading{SmartInternz (AICTE \& Salesforce)}{Salesforce Developer Intern}{Aug 2023 -- Sep 2023}
+\begin{itemize}
+    \resumeItem{Designed CRM workflows and data models using Apex and Lightning components for simulated business processes.}
+\end{itemize}
+
+\section{Selected Projects}
+\projectHeading{AI-Powered ERP Graph Explorer}{React, React Flow, Node.js, Express, PostgreSQL, Gemini AI, SSE}{\href{https://github.com/IdealAnkit/DODGE_AI_task_ERP_Graph_Explorer}{GitHub} \textbar{} \href{https://dodge-ai-task-erp-graph-explorer.vercel.app/}{Live}}
+\begin{itemize}
+    \resumeItem{Built an interactive SAP Order-to-Cash knowledge graph with 580+ nodes in React Flow, backed by normalized PostgreSQL schemas and Express REST APIs.}
+    \resumeItem{Added Gemini natural-language-to-SQL querying with query guardrails, conversation memory, end-to-end flow tracing, and SSE-streamed responses.}
+\end{itemize}
+
+\projectHeading{World Chat -- Real-Time Messaging Platform}{Python, FastAPI, WebSockets, MongoDB Atlas, JWT, bcrypt}{\href{https://github.com/IdealAnkit/World_Chat_Real-time_Global_Chat_Application}{GitHub} \textbar{} \href{https://world-chat-kla6.onrender.com/}{Live}}
+\begin{itemize}
+    \resumeItem{Built a real-time messaging backend with FastAPI and async WebSockets: bi-directional messages, typing indicators, online-user tracking, and event broadcasting.}
+    \resumeItem{Implemented JWT authentication with bcrypt hashing, Guest/User/Admin role-based access control, MongoDB Atlas persistence, and profanity filtering.}
+\end{itemize}
+
+\projectHeading{CortexAI-Agent -- Tool-Enabled RAG Assistant}{React, TypeScript, Tailwind CSS, FastAPI, LangGraph, PostgreSQL, pgvector}{\href{https://github.com/IdealAnkit/CortexAI-Agent}{GitHub} \textbar{} \href{https://cortex-ai-agent-delta.vercel.app/}{Live}}
+\begin{itemize}
+    \resumeItem{Built a full-stack AI assistant with streaming chat, saved conversations, tool calling, and PDF question answering that cites page numbers; vectors and chats share one Postgres database; deployed on Vercel.}
+\end{itemize}
+
+\projectHeading{TCP Chat Application}{C, Winsock2, TCP/IP, Socket Programming}{\href{https://github.com/IdealAnkit/TCP-Chat-Application}{GitHub}}
+\begin{itemize}
+    \resumeItem{Developed a client-server chat application in C using TCP sockets and Winsock2, handling connection setup, message exchange, graceful termination, and configurable IP/port.}
+\end{itemize}
+
+\section{Education \& Achievements}
+\textbf{B.Tech, Computer Science \& Engineering} -- Purnea College of Engineering \hfill \textbf{CGPA: 8.79}\\[-1pt]
+\small Nov 2022 -- May 2026 \textbar{} 874 LeetCode problems solved (181 hard) \textbar{} NPTEL Programming in Java -- Top 1\% \textbar{} TCS NQT 2026 Digital Candidate \textbar{} Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate \textbar{} FLY -- CMI Alumni
+
+\end{document}

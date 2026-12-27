@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { liveProjects, projects } from '../data/projects';
+import { link } from '../lib/url';
+import { faqPage, profilePage } from '../lib/schema';
+const title = 'अंकित कुमार | सॉफ़्टवेयर डेवलपर और AI इंजीनियर, बिहार';
+const description = 'अंकित कुमार (IdealAnkit) बिहार के सॉफ़्टवेयर डेवलपर और AI इंजीनियर हैं। काम: वेबसाइट, मोबाइल ऐप, API और AI टूल। प्रोजेक्ट देखें और संपर्क करें।';
+const hi: Record<string, string> = {
+  'cortexai-agent': 'PDF पढ़कर सवालों के जवाब देता है और बताता है कि जवाब किस पेज से आया।',
+  'erp-graph-explorer': 'बिज़नेस के 580 जुड़े हुए रिकॉर्ड का नक्शा। सवाल साधारण अंग्रेज़ी में पूछें, जवाब सीधे डेटा से मिलता है।',
+  'world-chat': 'रियल-टाइम चैट। बिना खाता बनाए भी बात कर सकते हैं।',
+  'land-records-ai-assistant': 'ज़मीन के काग़ज़ात से जुड़े सवालों के लिए AI सहायक का डेमो। यह सरकारी सेवा नहीं है।',
+  mynotes: 'निजी नोट्स लिखने का छोटा और तेज़ ऐप।',
+};
+const qa = [
+  { q: 'अंकित कुमार (IdealAnkit) कौन हैं?', a: 'अंकित कुमार बिहार के सॉफ़्टवेयर डेवलपर और AI इंजीनियर हैं। फ़िलहाल Pashupatastra Solutions में कार्यरत हैं और 2026 में Purnea College of Engineering से कंप्यूटर साइंस में B.Tech पूरा किया है।', words: '' },
+  { q: 'क्या मैं वेबसाइट या ऐप बनवा सकता या सकती हूँ?', a: 'हाँ। बिज़नेस वेबसाइट ₹5,000 से, AI सहायक ₹10,000 से और वेब ऐप ₹12,000 से शुरू होता है। काम शुरू होने से पहले पूरी क़ीमत लिखकर बताई जाती है।', words: '' },
+  { q: 'संपर्क कैसे करें?', a: 'WhatsApp पर संदेश भेजें या mrankitkumar1530@gmail.com पर ईमेल करें। हिन्दी और अंग्रेज़ी दोनों चलेंगी।', words: '' },
+];
+---
+<Base title={title} description={description} path="/hi/" lang="hi" type="profile" image="hi" nodes={[profilePage('/hi/', title), faqPage(qa, '/hi/')]}>
+  <header class="head on-yellow"><div class="wrap">
+    <h1>अंकित कुमार</h1>
+    <p class="role">सॉफ़्टवेयर डेवलपर और AI इंजीनियर, बिहार</p>
+    <p class="lede">वेबसाइट, मोबाइल ऐप, API और AI टूल बनाना, उन्हें इंटरनेट पर चालू करना और चालू रखना: यही मेरा काम है।</p>
+    <p class="row"><a class="btn" href={site.whatsapp}>WhatsApp पर बात करें</a><a class="btn line" href={link('/')} hreflang="en-IN">English website</a></p>
+  </div></header>
+  <section class="band" aria-labelledby="p"><div class="wrap">
+    <h2 id="p">अभी चल रहे प्रोजेक्ट</h2>
+    <ul class="list">{liveProjects.map((p) => <li><h3><a href={link(`/projects/${p.slug}/`)} hreflang="en-IN">{p.title}</a></h3><p>{hi[p.slug]}</p><a class="lamp" href={p.live}>खोलकर देखें</a></li>)}</ul>
+    <p class="all"><a href={link('/projects/')} hreflang="en-IN">सभी {projects.length} प्रोजेक्ट देखें (अंग्रेज़ी में)</a></p>
+  </div></section>
+  <section class="band soft" aria-labelledby="q"><div class="wrap">
+    <h2 id="q">सवाल और जवाब</h2>
+    <div class="qa">{qa.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+  </div></section>
+</Base>
+<style>
+  h1 { font-size: clamp(60px, 11vw, 160px); line-height: 1.32; letter-spacing: 0; margin-bottom: .06em; }
+  h2, h3 { letter-spacing: 0; line-height: 1.25; }
+  .role { font-size: clamp(24px, 3vw, 40px); font-weight: 700; line-height: 1.25; } .row { margin-top: 26px; }
+  .list { margin-top: 24px; } .list li { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) auto; gap: 8px 32px; align-items: baseline; padding: 20px 0 16px; border-top: 2px solid var(--rule); }
+  .all { margin-top: 24px; font-weight: 700; } .soft { background: var(--soft); }
+  .qa { display: grid; gap: 28px; margin-top: 28px; } .qa h3 { margin-bottom: 6px; }
+  @media (max-width: 760px) { .list li { grid-template-columns: minmax(0, 1fr); } }
+</style>

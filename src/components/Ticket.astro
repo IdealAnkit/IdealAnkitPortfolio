@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+interface Props { heading?: string; level?: 'h1' | 'h2' }
+const { heading = 'Book a conversation', level: H = 'h2' } = Astro.props;
+const topics = ['A project for my business', 'A job or role', 'An AI idea', 'Help with deployment', 'Just saying hello'];
+---
+<section class="on-maroon band book" id="contact" aria-labelledby="bk">
+  <div class="wrap grid">
+    <div>
+      <H id="bk">{heading}</H>
+      <p class="lede">Fill in the form and watch your ticket print. It goes straight to me.</p>
+      <form id="ticket-form" data-url={site.formUrl} action={`mailto:${site.email}`} method="post" enctype="text/plain">
+        <div class="two">
+          <p><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="60" /></p>
+          <p><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" /></p>
+        </div>
+        <p><label for="f-topic">What is it about?</label><select id="f-topic" name="subject">{topics.map((t) => <option>{t}</option>)}</select></p>
+        <p><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" required maxlength="3000"></textarea></p>
+        <p class="hp" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="website" tabindex="-1" autocomplete="off" /></p>
+        <button class="btn" type="submit">Send ticket</button>
+        <p id="f-state" role="status"></p>
+      </form>
+      <p class="or">Prefer something else? <a href={`mailto:${site.email}`}>Email</a>, <a href={site.whatsapp}>WhatsApp</a> or <a href={site.social.linkedin}>LinkedIn</a> all reach me. Hindi and English are both fine.</p>
+    </div>
+    <div class="ticket" id="ticket" aria-hidden="true">
+      <div class="main">
+        <div class="th"><strong>Ankit Express</strong><span lang="hi">शुभ यात्रा</span></div>
+        <dl>
+          <div class="w"><dt>From</dt><dd id="t-from">Your name</dd></div>
+          <div class="w"><dt>To</dt><dd>Ankit Kumar, {site.city}</dd></div>
+          <div class="w"><dt>Purpose</dt><dd id="t-topic">{topics[0]}</dd></div>
+          <div><dt>Date</dt><dd id="t-date">Today</dd></div>
+          <div><dt>Seat</dt><dd>Window</dd></div>
+        </dl>
+        <p class="msg" id="t-msg">Your message will appear here.</p>
+        <span class="stamp" id="stamp">Sent</span>
+      </div>
+      <div class="stub"><span id="t-pnr">PNR 000 0000000</span><i class="bars" id="t-bars"></i></div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/ticket';
+</script>
+<style>
+  .book { overflow: clip; }
+  h1 { font-size: clamp(42px, 6vw, 80px); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
+  .lede { margin-top: 16px; color: var(--muted); }
+  form { display: grid; gap: 18px; margin-top: 30px; }
+  form p { max-width: none; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: block; font-weight: 700; margin-bottom: 4px; }
+  input, select, textarea { width: 100%; min-height: 54px; padding: 10px 16px 6px; border: 2.5px solid #15130c; border-radius: 6px; background: #fff; color: #15130c; font-size: 18px; font-weight: 500; }
+  textarea { resize: vertical; line-height: 1.4; }
+  .btn { justify-self: start; }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+  .hp { position: absolute; left: -9999px; }
+  #f-state:empty { display: none; }
+  #f-state { font-weight: 600; }
+  .or { margin-top: 24px; }
+
+  .ticket { display: grid; grid-template-columns: minmax(0, 1fr) 92px; color: #15130c; filter: drop-shadow(0 22px 34px #0006); transform: rotate(-3deg); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .main { position: relative; background: repeating-linear-gradient(135deg, #ffe9a8 0 12px, #ffe298 12px 24px); padding: 26px 30px 24px; border-radius: 14px 0 0 14px; -webkit-mask: radial-gradient(circle 13px at 100% 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 13px at 100% 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle 13px at 100% 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 13px at 100% 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat; }
+  .th { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 3px solid #15130c; font-size: 26px; line-height: 1; }
+  .th strong { font-weight: 800; } .th span { font-size: 20px; font-weight: 600; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-top: 16px; }
+  .w { grid-column: 1 / -1; }
+  dt { font-size: 16px; font-weight: 500; color: #5c4a12; line-height: 1.1; }
+  dd { font-size: 23px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+  .msg { margin-top: 16px; padding-top: 12px; border-top: 2px dashed #15130c66; font-size: 17px; line-height: 1.4; height: 5.4em; overflow: hidden; overflow-wrap: anywhere; font-weight: 500; }
+  .stub { display: flex; gap: 10px; align-items: stretch; justify-content: center; background: #ffd257; border-left: 3px dashed #15130c; border-radius: 0 14px 14px 0; padding: 20px 12px; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1), opacity .7s; }
+  .stub span { writing-mode: vertical-rl; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .bars { width: 30px; }
+  .stamp { position: absolute; right: 24px; bottom: 26px; padding: 8px 20px 2px; border: 5px solid #c22c16; border-radius: 8px; color: #c22c16; font-size: 40px; line-height: 1; font-weight: 800; transform: rotate(-12deg) scale(2.6); opacity: 0; }
+  .ticket:global(.sent) { transform: rotate(0); }
+  .ticket:global(.sent) .stamp { opacity: .92; transform: rotate(-12deg) scale(1); transition: transform .28s cubic-bezier(.3, 1.5, .5, 1), opacity .12s; }
+  .ticket:global(.sent) .stub { transform: translate(22px, 10px) rotate(7deg); transition-delay: .35s; }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .ticket { grid-template-columns: minmax(0, 1fr) 74px; margin-right: 8px; } .main { padding: 20px 20px 18px; } dd { font-size: 20px; } .th { font-size: 21px; } .th span { font-size: 17px; white-space: nowrap; } }
+  @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+</style>

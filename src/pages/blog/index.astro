@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { link, abs } from '../../lib/url';
+import { crumbs } from '../../lib/schema';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const day = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const title = 'Writing by Ankit Kumar | AI, Machine Learning and Web Development';
+const description = 'Practical articles by software developer Ankit Kumar on RAG, face recognition, YOLOv8, PyTorch, free hosting and web development, with working code.';
+const blog = { '@type': 'Blog', '@id': abs('/blog/#blog'), name: 'Writing by Ankit Kumar', url: abs('/blog/'), author: { '@id': abs('/#person') }, blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: abs(`/blog/${p.id}/`), datePublished: p.data.date.toISOString().slice(0, 10) })) };
+---
+<Base title={title} description={description} path="/blog/" image="blog" nodes={[crumbs([{ name: 'Writing', path: '/blog/' }]), blog]}>
+  <header class="head on-maroon"><div class="wrap">
+    <Crumbs items={[{ name: 'Writing' }]} />
+    <h1>Reading for the journey</h1>
+    <p class="lede">How I built things, what went wrong, and the code that worked.</p>
+  </div></header>
+  <div class="wrap band">
+    <ol class="posts">
+      {posts.map((p) => (
+        <li>
+          <time datetime={p.data.date.toISOString().slice(0, 10)}>{day(p.data.date)}</time>
+          <div>
+            <h2><a href={link(`/blog/${p.id}/`)}>{p.data.title}</a></h2>
+            <p>{p.data.description}</p>
+            <ul class="chips">{p.data.tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+<style>
+  .posts > li { position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 40px; padding-block: 34px 30px; border-top: 3px solid var(--ink); transition: background .2s; }
+  .posts > li:last-child { border-bottom: 3px solid var(--ink); }
+  .posts > li:hover { background: linear-gradient(90deg, transparent, var(--soft) 12% 88%, transparent); }
+  time { font-weight: 700; padding-top: 6px; }
+  h2 { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.08; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  .posts > li:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
+  p { margin: 12px 0 16px; }
+  @media (max-width: 760px) { .posts > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

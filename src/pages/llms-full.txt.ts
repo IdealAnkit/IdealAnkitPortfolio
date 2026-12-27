@@ -1,0 +1,22 @@
+import { getCollection } from 'astro:content';
+import { bio, site } from '../data/site';
+import { projects } from '../data/projects';
+import { stops, certs } from '../data/journey';
+import { coaches } from '../data/skills';
+import { services } from '../data/services';
+import { faq } from '../data/faq';
+import { abs } from '../lib/url';
+export const GET = async () => {
+  const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+  const out = [
+    `# Ankit Kumar (IdealAnkit): full site text\n\n${bio}\n\nSource: ${abs('/')}. Updated ${site.updated}.`,
+    `## Questions and answers\n\n${faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}`,
+    `## Journey\n\n${stops.map((s) => `- ${s.when}: ${s.title}, ${s.place}. ${s.text}${s.points ? ' ' + s.points.join(' ') : ''}`).join('\n')}`,
+    `## Certificates\n\n${certs.map((c) => `- ${c.name}, ${c.issuer}, ${c.date}`).join('\n')}`,
+    `## Skills\n\n${coaches.map((c) => `### ${c.title}\n\n${c.skills.map((s) => `- ${s.name}: ${s.note}`).join('\n')}`).join('\n\n')}`,
+    `## Services and starting prices\n\n${services.map((s) => `- ${s.title}: from ${s.inr} in India, ${s.usd} elsewhere. ${s.text} Includes: ${s.includes.join(', ')}.`).join('\n')}`,
+    `## Projects\n\n${projects.map((p) => `### ${p.title}\n\n${p.summary}\n\n- Page: ${abs(`/projects/${p.slug}/`)}\n${p.live ? `- Live app: ${p.live}\n` : ''}- Source code: ${p.repo}\n- Built with: ${p.stack.join(', ')}\n\nWhy: ${p.problem}\n\nHow it works:\n\n${p.how.map((h, i) => `${i + 1}. ${h.step}: ${h.text}`).join('\n')}\n\nNotes:\n\n${p.notes.map((n) => `- ${n.title}: ${n.text}`).join('\n')}${p.caution ? `\n\nCaution: ${p.caution}` : ''}`).join('\n\n')}`,
+    `## Articles\n\n${posts.map((p) => `### ${p.data.title}\n\nPublished ${p.data.date.toISOString().slice(0, 10)}, ${abs(`/blog/${p.id}/`)}\n\n${(p.body ?? '').replace(/^(#+) /gm, '##$1 ').replaceAll('](/', `](${site.url}/`)}`).join('\n\n')}`,
+  ];
+  return new Response(out.join('\n\n') + '\n');
+};

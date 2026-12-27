@@ -1,16 +1,47 @@
-# React + Vite
+# idealankit.in
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Source of [idealankit.in](https://idealankit.in), the portfolio of Ankit Kumar (IdealAnkit), software developer and AI engineer from Bihar, India.
 
-Currently, two official plugins are available:
+The site is a train journey: a station signboard you can drive a train past, a departures board of projects, skills as coaches, a route map for the career so far, an enquiry counter that answers questions, and a ticket for a contact form.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## How it is built
 
-## React Compiler
+- [Astro](https://astro.build) turns everything into plain HTML files. There is no server.
+- TypeScript, SVG and CSS draw and move the scenery. No animation library.
+- Hosted free on GitHub Pages. A push to `main` builds and publishes the site.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
 
-## Expanding the ESLint configuration
+Needs Node.js 22 or newer.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local site that updates while you edit |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run check` | Looks for broken links, missing titles and faulty structured data (build first) |
+| `npm run fonts` | Remakes the small font files. Run after changing Hindi text |
+| `npm run og` | Redraws share images and icons. Run after changing a title. Needs Google Chrome |
+
+## Where to change things
+
+| To change | Edit |
+| --- | --- |
+| Name, email, links, LeetCode count | `src/data/site.ts` |
+| Projects | `src/data/projects.ts`, screenshots in `src/assets/projects/` |
+| Skills | `src/data/skills.ts` |
+| Jobs, education, certificates | `src/data/journey.ts` |
+| Services and prices | `src/data/services.ts` |
+| Questions and answers | `src/data/faq.ts` |
+| Articles | one Markdown file each in `src/content/blog/` |
+| Resume PDF | `resume/Ankit-Kumar-Resume.tex`, then put the PDF in `public/` |
+
+The sitemap, RSS feed, `llms.txt`, `llms-full.txt` and structured data update by themselves from these files.
+
+## Preview copy
+
+`SITE_BASE=portfolio-preview npm run build` makes a copy that works in a sub-folder and asks search engines not to list it.

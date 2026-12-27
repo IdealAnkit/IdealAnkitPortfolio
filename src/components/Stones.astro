@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import { liveProjects } from '../data/projects';
+import { certs } from '../data/journey';
+const stones = [
+  { n: String(liveProjects.length), t: 'projects running live', href: '#projects' },
+  { n: String(site.leetcode.total), t: 'LeetCode problems solved', href: site.social.leetcode },
+  { n: site.cgpa, t: 'CGPA in B.Tech CSE' },
+  { n: String(certs.length), t: 'certificates and badges' },
+];
+---
+<ul class="stones">
+  {stones.map((s, i) => (
+    <li class="rise" style={`--w:${i * 0.08}s`}>
+      <span class="n">{s.n}</span>
+      <span class="t">{s.href?.startsWith('http') ? <a href={s.href}>{s.t}</a> : s.t}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  /* Yellow and white kilometre stones, as on Indian highways */
+  .stones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 26px); border-bottom: 10px solid var(--ink); }
+  li { display: grid; grid-template-rows: auto 1fr; border: 3px solid #15130c; border-bottom: 0; border-radius: 120px 120px 0 0; overflow: hidden; text-align: center; background: #fff; color: #15130c; }
+  .n { background: var(--yellow); padding: clamp(30px, 3.6vw, 52px) 6px clamp(4px, .8vw, 12px); font-size: clamp(38px, 5.4vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -.02em; font-stretch: 88%; }
+  .t { padding: 14px 14px 22px; font-weight: 600; line-height: 1.2; }
+  a { color: inherit; }
+  @media (max-width: 700px) { .stones { grid-template-columns: 1fr 1fr; row-gap: 26px; } li { border-radius: 90px 90px 0 0; border-bottom: 3px solid #15130c; } .stones { border-bottom: 0; } }
+</style>

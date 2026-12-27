@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Board from '../components/Board.astro';
+import WindowSeat from '../components/WindowSeat.astro';
+import Stones from '../components/Stones.astro';
+import Coaches from '../components/Coaches.astro';
+import Route from '../components/Route.astro';
+import Enquiry from '../components/Enquiry.astro';
+import Ticket from '../components/Ticket.astro';
+import { link } from '../lib/url';
+import { faq } from '../data/faq';
+import { projects } from '../data/projects';
+import { faqPage, profilePage, projectList } from '../lib/schema';
+
+const title = 'Ankit Kumar (IdealAnkit) | Software Developer & AI Engineer';
+const description = 'Ankit Kumar is a software developer and AI engineer from Bihar, India, who builds web apps, mobile apps, APIs and AI tools. Try 5 live projects.';
+---
+<Base title={title} description={description} path="/" type="profile" nodes={[profilePage('/', title), projectList(projects), faqPage(faq, '/')]} heroNav>
+  <Hero />
+  <Board />
+  <section class="band about" aria-labelledby="ab">
+    <div class="wrap grid">
+      <div class="rise"><WindowSeat /></div>
+      <div>
+        <h2 id="ab">Hi, I’m Ankit. I take software from idea to online.</h2>
+        <p class="lede">I am a software developer from Bihar, India, working at Pashupatastra Solutions. I build the screens people see, the services behind them, and the AI features in between.</p>
+        <p>Online I go by IdealAnkit. I studied computer science at Purnea College of Engineering and graduated in 2026. What I enjoy most is the last stretch that many projects never reach: the login works, the server stays up, the answer shows its source, and a stranger on a cheap phone can use it.</p>
+        <p class="row"><a class="btn" href={link('/about/')}>More about me</a><a class="btn line" href={link('/resume/')}>Resume</a></p>
+      </div>
+    </div>
+    <div class="wrap facts"><Stones /></div>
+  </section>
+  <Coaches />
+  <Route />
+  <Enquiry />
+  <Ticket />
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .grid p { margin-top: 20px; }
+  .facts { margin-top: clamp(56px, 8vw, 110px); }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,57 @@
+---
+import { nav } from '../data/site';
+import { link } from '../lib/url';
+interface Props { path: string; hero?: boolean }
+const { path, hero } = Astro.props;
+---
+<header class:list={['nav', { hero }]}>
+  <div class="bar">
+    <a class="brand" href={link('/')}>
+      <span class="en">Ankit Kumar</span><span class="hi" lang="hi">अंकित कुमार</span>
+    </a>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={link(n.href)} aria-current={path === n.href ? 'page' : path.startsWith(n.href) ? 'true' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <button class="round" id="theme" type="button" aria-label="Switch between day and night">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g class="day" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g><path class="night" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+    </button>
+    <button class="round burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path class="a" d="M4 8h16"/><path class="b" d="M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; padding: 12px var(--gut); pointer-events: none; }
+  .bar { pointer-events: auto; max-width: var(--wrap); margin-inline: auto; display: flex; align-items: center; gap: 10px; }
+  .brand, nav ul, .round { background: var(--yellow); color: #15130c; border: 2.5px solid #15130c; border-radius: 8px; }
+  .brand { display: grid; padding: 6px 16px 3px; text-decoration: none; line-height: 1.02; text-align: center; font-weight: 800; }
+  .brand .en { font-size: 20px; font-stretch: 92%; }
+  .brand .hi { font-family: 'Anek Name', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.25; margin-top: -1px; }
+  nav { margin-left: auto; }
+  nav ul { display: flex; padding: 0 6px; }
+  nav a { display: flex; align-items: center; height: 47px; padding: 3px 14px 0; color: inherit; font-weight: 700; font-size: 18px; text-decoration: none; position: relative; }
+  nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 8px; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  nav a:hover::after, nav a[aria-current]::after { transform: none; }
+  .round { width: 52px; height: 52px; display: grid; place-items: center; padding: 0; }
+  .round:hover { background: #fff; }
+  .burger { display: none; }
+  .burger path { transition: transform .25s; transform-origin: center; }
+  .burger[aria-expanded='true'] .a { transform: translateY(4px) rotate(45deg); }
+  .burger[aria-expanded='true'] .b { transform: translateY(-4px) rotate(-45deg); }
+  .night { display: none; }
+  :global([data-theme='dark']) .night { display: block; }
+  :global([data-theme='dark']) .day { display: none; }
+  @media (max-width: 860px) {
+    .burger { display: grid; }
+    #theme { margin-left: auto; }
+    :global(.js) nav { display: none; }
+    nav { position: absolute; top: 74px; left: var(--gut); right: var(--gut); }
+    nav:global(.open) { display: block !important; }
+    nav ul { flex-direction: column; padding: 8px 0; box-shadow: 0 14px 40px #0005; }
+    nav a { height: 54px; padding-inline: 22px; font-size: 22px; }
+    nav a::after { display: none; }
+    nav a[aria-current] { background: #15130c; color: var(--yellow); }
+  }
+</style>

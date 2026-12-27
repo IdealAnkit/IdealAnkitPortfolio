@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+import ThresholdLab from '../../components/ThresholdLab.astro';
+import LearnLab from '../../components/LearnLab.astro';
+import { projects, kinds, type Project } from '../../data/projects';
+import { getCollection } from 'astro:content';
+import { link } from '../../lib/url';
+import { crumbs, projectSchema } from '../../lib/schema';
+
+export const getStaticPaths = () => projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length], after: projects[(i + 2) % projects.length] } }));
+const { p, next, after } = Astro.props as { p: Project; next: Project; after: Project };
+const path = `/projects/${p.slug}/`;
+const label = kinds.find((k) => k.id === p.kinds[0])!.label;
+const title = `${p.title}: ${p.board} project | Ankit Kumar`;
+const description = p.summary.length > 158 ? p.summary.slice(0, p.summary.lastIndexOf(' ', 155)).replace(/[,.]$/, '') + '…' : p.summary;
+const post = p.post ? (await getCollection('blog')).find((b) => b.id === p.post) : undefined;
+---
+<Base title={title} description={description} path={path} image={p.slug} nodes={[crumbs([{ name: 'Projects', path: '/projects/' }, { name: p.title, path }]), ...projectSchema(p)]}>
+  <article>
+    <header class="head on-blue"><div class="wrap top">
+      <div>
+        <Crumbs items={[{ name: 'Projects', path: '/projects/' }, { name: p.title }]} />
+        <h1>{p.title}</h1>
+        <p class="lede">{p.summary}</p>
+        <div class="row">
+          {p.live && <a class="btn" href={p.live}>Open live app</a>}
+          <a class:list={['btn', { line: p.live }]} href={p.repo}>Source code</a>
+        </div>
+      </div>
+      <div class="frame"><ProjectArt p={p} eager sizes="(max-width: 900px) 92vw, 600px" /></div>
+    </div></header>
+
+    <div class="wrap band body">
+      <aside>
+        <dl>
+          <div><dt>Status</dt><dd>{p.live ? <span class="lamp">Live</span> : 'Source code'}</dd></div>
+          <div><dt>Year</dt><dd>{p.year}</dd></div>
+          <div><dt>Type</dt><dd>{label}</dd></div>
+          <div><dt>Built by</dt><dd><a href={link('/about/')}>Ankit Kumar</a></dd></div>
+        </dl>
+        <h2 class="small">Built with</h2>
+        <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
+      </aside>
+      <div class="text">
+        {p.caution && <p class="caution">{p.caution}</p>}
+        <section><h2>Why I built it</h2><p class="lede">{p.problem}</p></section>
+        <section>
+          <h2>How it works</h2>
+          <ol class="stations">{p.how.map((h) => <li class="rise"><h3>{h.step}</h3><p>{h.text}</p></li>)}</ol>
+        </section>
+        {p.slug === 'multi-face-recognition-attendance' && <ThresholdLab />}
+        {p.slug === 'breast-cancer-classifier-pytorch' && <LearnLab />}
+        <section>
+          <h2>Worth noticing</h2>
+          <ul class="notes">{p.notes.map((n) => <li><h3>{n.title}</h3><p>{n.text}</p></li>)}</ul>
+        </section>
+        {post && <section class="read"><p>I wrote about this in more detail.</p><h3><a href={link(`/blog/${post.id}/`)}>{post.data.title}</a></h3></section>}
+      </div>
+    </div>
+  </article>
+  <nav class="on-yellow next" aria-label="More projects"><div class="wrap">
+    <h2>Next departures</h2>
+    <ul>{[next, after].map((q) => <li><a href={link(`/projects/${q.slug}/`)}><strong>{q.title}</strong><span>{q.board}</span></a></li>)}</ul>
+  </div></nav>
+</Base>
+<style>
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .row { margin-top: 28px; }
+  h1 { font-size: clamp(42px, 5.6vw, 80px); }
+  .frame { aspect-ratio: 16 / 10.4; border: 12px solid #15130c; border-radius: 36px; overflow: hidden; box-shadow: 0 24px 50px #0005; }
+  .body { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); }
+  aside { position: sticky; top: 100px; align-self: start; }
+  dl div { padding: 10px 0 8px; border-bottom: 1.5px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; }
+  dt { color: var(--muted); } dd { font-weight: 700; text-align: right; }
+  .small { font-size: 20px; margin: 28px 0 12px; }
+  .text { display: grid; gap: clamp(44px, 6vw, 80px); }
+  .text h2 { font-size: clamp(32px, 3.8vw, 52px); }
+  .text .lede { margin-top: 16px; }
+  .caution { border: 3px solid var(--red); border-radius: 8px; padding: 14px 18px 10px; font-weight: 600; max-width: none; }
+  /* Steps as stations on a line */
+  .stations { margin-top: 26px; position: relative; }
+  .stations li { position: relative; padding: 0 0 30px 58px; }
+  .stations li:last-child { padding-bottom: 0; }
+  .stations li::before { content: ''; position: absolute; left: 13px; top: 14px; bottom: -14px; width: 10px; background: #1b3fa0; }
+  .stations li:last-child::before { display: none; }
+  .stations li::after { content: ''; position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: #ffc629; border: 8px solid #1b3fa0; }
+  :global([data-theme='dark']) .stations li::before { background: #4a6ad0; } :global([data-theme='dark']) .stations li::after { border-color: #4a6ad0; }
+  .stations h3 { padding-top: 4px; } .stations p { margin-top: 4px; }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px; margin-top: 22px; }
+  .notes li { border-top: 6px solid var(--yellow); padding-top: 14px; } .notes p { margin-top: 6px; }
+  .read { background: var(--soft); border-radius: 10px; padding: 24px 28px 20px; } .read h3 { margin-top: 4px; }
+  .next { padding-block: clamp(40px, 5vw, 72px); }
+  .next ul { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .next a { display: grid; padding: 20px 24px 14px; border: 3px solid #15130c; border-radius: 8px; text-decoration: none; line-height: 1.2; }
+  .next a:hover { background: #15130c; color: #ffc629; } .next strong { font-size: 27px; font-weight: 800; }
+  @media (max-width: 900px) { .top, .body { grid-template-columns: minmax(0, 1fr); } aside { position: static; } .next ul { grid-template-columns: 1fr; } }
+</style>

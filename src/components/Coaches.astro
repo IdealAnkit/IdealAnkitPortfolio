@@ -1,0 +1,91 @@
+---
+import { coaches } from '../data/skills';
+import { projects } from '../data/projects';
+import { link } from '../lib/url';
+const names = Object.fromEntries(projects.map((p) => [p.slug, { t: p.title, u: link(`/projects/${p.slug}/`) }]));
+const first = coaches[0].skills[0];
+---
+<section class="skills" id="skills" aria-labelledby="sk">
+  <div class="pin">
+    <div class="wrap intro">
+      <h2 id="sk">Skills, coach by coach</h2>
+      <p class="lede">Pick a window to see where I used that skill.</p>
+    </div>
+    <div class="rake" tabindex="0" role="group" aria-label="Skills, scroll sideways">
+      <div class="line">
+        <div class="loco" aria-hidden="true">
+          <svg viewBox="0 8 420 247"><path d="M420 14H250C150 14 60 96 18 196q-22 56 30 56h372z" fill="#fff" stroke="#15130c" stroke-width="5" /><path d="M22 186h398v66H48q-48 0-26-66z" fill="#1b3fa0" /><path d="M28 172h392v16H20z" fill="#ffc629" /><path d="M214 44Q130 70 78 146h112q22 0 28-24z" fill="#15192b" /><path d="M190 62q-48 20-76 60h20q24-38 66-60z" fill="#fff" opacity=".25" /><rect x="262" y="52" width="66" height="70" rx="14" fill="#15192b" /><rect x="350" y="52" width="66" height="70" rx="14" fill="#15192b" /><ellipse cx="46" cy="190" rx="18" ry="10" fill="#fff3bf" stroke="#15130c" stroke-width="4" transform="rotate(-50 46 190)" /></svg>
+        </div>
+        {coaches.map((c) => (
+          <article class={`coach ${c.color}`} data-coach={c.id}>
+            <div class="body">
+              <header><h3>{c.title}</h3><p>{c.line}</p></header>
+              <ul>
+                {c.skills.map((s) => (
+                  <li><button type="button" aria-pressed={s === first ? 'true' : 'false'} data-note={s.note} data-in={(s.projects ?? []).join(' ')}>{s.name}<span class="vh">: {s.note}</span></button></li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="rails" aria-hidden="true"></div>
+    </div>
+    <div class="wrap">
+      <div class="plate" role="status" id="plate">
+        <strong>{first.name}</strong><span class="note">{first.note}</span>
+        <span class="in">{first.projects?.map((s) => <a href={names[s].u}>{names[s].t}</a>)}</span>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="names" set:html={JSON.stringify(names)} />
+</section>
+<script>
+  import '../scripts/coaches';
+</script>
+<style>
+  .skills { background: var(--soft); position: relative; }
+  .pin { padding-block: clamp(56px, 7vw, 96px) clamp(36px, 4vw, 56px); overflow: clip; display: flex; flex-direction: column; gap: clamp(20px, 3.4vh, 40px); }
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 40px; }
+  .intro .lede { color: var(--muted); }
+  .rake { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: var(--gut); padding-bottom: 6px; }
+  .rake::-webkit-scrollbar { display: none; }
+  .line { display: flex; width: max-content; padding-inline: max(var(--gut), calc((100vw - var(--wrap)) / 2)); will-change: transform; }
+  .loco { width: 420px; flex: none; align-self: end; padding-bottom: 26px; }
+  .coach { flex: none; width: 660px; padding: 0 0 26px 12px; position: relative; scroll-snap-align: start; }
+  .body { height: 100%; background: #fff; color: #15130c; border: 5px solid #15130c; border-radius: 18px 18px 8px 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .coach header { padding: 16px 24px 12px; display: grid; gap: 4px; color: #fff; background: var(--c); border-bottom: 8px solid #ffc629; }
+  .coach h3 { font-size: 32px; font-weight: 800; }
+  .coach p { font-size: 18px; line-height: 1.3; }
+  .blue { --c: #1b3fa0; } .maroon { --c: #7a1c2e; } .green { --c: #0b6b4f; } .ink { --c: #15130c; } .red { --c: #c22c16; }
+  .coach ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 20px 20px 22px; flex: 1; align-content: center; }
+  .coach button { width: 100%; height: 78px; padding: 6px 6px 2px; border: 4px solid #15130c; border-radius: 16px; background: linear-gradient(115deg, #ffffff30 0 26%, transparent 26% 36%, #ffffff20 36% 44%, transparent 44%), #1a2a52; color: #fff; font-weight: 700; font-size: 19px; line-height: 1.08; font-stretch: 88%; transition: background-color .2s, color .2s, transform .2s; }
+  .coach button:hover { transform: translateY(-3px); }
+  .coach button:hover, .coach button[aria-pressed='true'] { background-color: #ffc629; color: #15130c; }
+  :global([data-theme='dark']) .coach button { background-color: #ffd257; color: #15130c; }
+  :global([data-theme='dark']) .coach button:hover, :global([data-theme='dark']) .coach button[aria-pressed='true'] { background-color: #fff; }
+  /* wheels */
+  .coach::after, .loco::after { content: ''; position: absolute; bottom: 0; left: 76px; right: 64px; height: 34px; z-index: -1; background: radial-gradient(circle at 17px 17px, #8d95a8 0 7px, #23262f 7.5px 16px, transparent 16.5px) 0 0 / 34px 34px no-repeat, radial-gradient(circle at 17px 17px, #8d95a8 0 7px, #23262f 7.5px 16px, transparent 16.5px) 46px 0 / 34px 34px no-repeat, radial-gradient(circle at 17px 17px, #8d95a8 0 7px, #23262f 7.5px 16px, transparent 16.5px) calc(100% - 46px) 0 / 34px 34px no-repeat, radial-gradient(circle at 17px 17px, #8d95a8 0 7px, #23262f 7.5px 16px, transparent 16.5px) 100% 0 / 34px 34px no-repeat; }
+  .coach, .loco { position: relative; z-index: 0; }
+  .loco::after { left: 90px; right: 40px; }
+  .rails { position: sticky; left: 0; height: 6px; margin-top: -2px; background: var(--ink); }
+
+  .plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; min-height: 64px; padding: 14px 22px 10px; background: var(--yellow); color: #15130c; border: 3px solid #15130c; border-radius: 8px; --link: #15130c; }
+  .plate strong { font-size: 26px; font-weight: 800; line-height: 1.1; }
+  .plate .note { font-weight: 500; }
+  .plate .in { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; font-weight: 700; }
+
+  /* Wide screens: scrolling down drives the train sideways. */
+  .skills:global(.driven) .pin { position: sticky; top: 0; height: 100vh; min-height: 640px; justify-content: center; padding-top: 84px; }
+  .skills:global(.driven) .rake { overflow: visible; }
+
+  @media (max-width: 760px) {
+    .loco { display: none; }
+    .coach { width: min(86vw, 420px); padding-left: 10px; }
+    .coach ul { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; align-content: start; }
+    .coach button { height: 62px; font-size: 18px; }
+    .coach h3 { font-size: 27px; } .coach header { padding: 14px 18px 10px; }
+    .plate .in { margin-left: 0; width: 100%; }
+    .plate { min-height: 122px; align-content: start; }
+  }
+</style>

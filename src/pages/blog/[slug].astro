@@ -1,0 +1,92 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ThresholdLab from '../../components/ThresholdLab.astro';
+import LearnLab from '../../components/LearnLab.astro';
+import { bySlug } from '../../data/projects';
+import { link } from '../../lib/url';
+import { article, crumbs, faqPage } from '../../lib/schema';
+
+export const getStaticPaths = async () => {
+  const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, more: [posts[(i + 1) % posts.length], posts[(i + 2) % posts.length]] } }));
+};
+const { post, more } = Astro.props;
+const { headings } = await render(post);
+// Links in Markdown get the site folder added, and wide tables get their own scroll box.
+const html = post.rendered!.html.replaceAll('href="/', `href="${link('/')}`).replaceAll('<table', '<div class="table" tabindex="0"><table').replaceAll('</table>', '</table></div>');
+const d = post.data;
+const path = `/blog/${post.id}/`;
+const words = (post.body ?? '').split(/\s+/).length;
+const day = (x: Date) => x.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const project = d.project ? bySlug(d.project) : undefined;
+const parts = headings.filter((h) => h.depth === 2);
+const faq = d.faq?.map((f) => ({ ...f, words: '' }));
+const title = d.title.length > 52 ? d.title : `${d.title} | Ankit Kumar`;
+---
+<Base title={title} description={d.description} path={path} type="article" image={post.id} published={iso(d.date)} modified={iso(d.updated ?? d.date)}
+  nodes={[crumbs([{ name: 'Writing', path: '/blog/' }, { name: d.title, path }]), article({ title: d.title, description: d.description, path, date: d.date, updated: d.updated, image: `/og/${post.id}.png`, tags: d.tags, words }), ...(faq ? [faqPage(faq, path)] : [])]}>
+  <article>
+    <header class="head on-maroon"><div class="wrap">
+      <Crumbs items={[{ name: 'Writing', path: '/blog/' }, { name: 'Article' }]} />
+      <h1>{d.title}</h1>
+      <p class="lede">{d.description}</p>
+      <p class="by">By <a href={link('/about/')} rel="author">Ankit Kumar</a>, <time datetime={iso(d.date)}>{day(d.date)}</time>{d.updated && iso(d.updated) !== iso(d.date) && <Fragment> (updated <time datetime={iso(d.updated)}>{day(d.updated)}</time>)</Fragment>}. {Math.max(2, Math.round(words / 210))} minute read.</p>
+    </div></header>
+    <div class="wrap band cols">
+      <nav class="toc" aria-label="In this article">
+        <p>In this article</p>
+        <ol>{parts.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+      <div>
+        <div class="prose" set:html={html} />
+        {d.lab === 'threshold' && <ThresholdLab />}
+        {d.lab === 'learn' && <LearnLab />}
+        {faq && <section class="faq" aria-labelledby="qa"><h2 id="qa">Short answers</h2>{faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</section>}
+        {project && <aside class="proj"><p>The project behind this article</p><h2><a href={link(`/projects/${project.slug}/`)}>{project.title}</a></h2><p>{project.summary}</p></aside>}
+      </div>
+    </div>
+  </article>
+  <nav class="on-yellow next" aria-label="More articles"><div class="wrap">
+    <h2>Read next</h2>
+    <ul>{more.map((m) => <li><a href={link(`/blog/${m.id}/`)}><strong>{m.data.title}</strong></a></li>)}</ul>
+  </div></nav>
+</Base>
+<style>
+  h1 { font-size: clamp(36px, 5vw, 72px); max-width: 19ch; }
+  .by { margin-top: 22px; font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 230px minmax(0, 740px); gap: clamp(32px, 6vw, 96px); }
+  .toc { position: sticky; top: 100px; align-self: start; font-size: 17px; line-height: 1.3; }
+  .toc p { font-weight: 700; margin-bottom: 10px; }
+  .toc ol { border-left: 6px solid #1b3fa0; display: grid; gap: 10px; padding-left: 18px; }
+  :global([data-theme='dark']) .toc ol { border-color: #4a6ad0; }
+  .toc a { color: inherit; text-decoration: none; } .toc a:hover { text-decoration: underline; }
+  .faq { margin-top: 56px; display: grid; gap: 22px; } .faq h3 { margin-bottom: 6px; font-size: 22px; }
+  .faq h2, .proj h2 { font-size: clamp(28px, 3vw, 40px); }
+  .proj { margin-top: 56px; padding: 26px 30px 22px; background: var(--soft); border-radius: 12px; } .proj h2 { margin: 4px 0 8px; }
+  .next { padding-block: clamp(40px, 5vw, 72px); }
+  .next ul { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .next a { display: grid; align-items: center; height: 100%; padding: 20px 24px 14px; border: 3px solid #15130c; border-radius: 8px; text-decoration: none; line-height: 1.2; font-size: 22px; }
+  .next a:hover { background: #15130c; color: #ffc629; }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } .toc { position: static; } .next ul { grid-template-columns: 1fr; } }
+</style>
+<style is:global>
+  .prose > * + * { margin-top: 1.1em; }
+  .prose h2 { font-size: clamp(28px, 3vw, 40px); margin-top: 1.5em; line-height: 1.08; }
+  .prose h3 { margin-top: 1.5em; }
+  .prose h2 + *, .prose h3 + * { margin-top: .6em; }
+  .prose p, .prose li { max-width: 68ch; }
+  .prose ul { list-style: disc; padding-left: 1.3em; } .prose ol { list-style: decimal; padding-left: 1.4em; }
+  .prose li + li { margin-top: .4em; } .prose li::marker { color: var(--red); font-weight: 700; }
+  .prose blockquote { border-left: 8px solid var(--yellow); padding-left: 20px; font-weight: 500; }
+  .prose blockquote p + p { margin-top: .7em; }
+  .prose :not(pre) > code { font-size: .88em; padding: .1em .36em; background: var(--soft); border-radius: 4px; overflow-wrap: anywhere; }
+  .prose pre { padding: 20px 22px; border: 3px solid #15130c; border-radius: 10px; overflow-x: auto; font-size: 15.5px; line-height: 1.6; background: #faf8f1 !important; }
+  .prose pre code { font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace; }
+  :root[data-theme='dark'] .prose pre { background: #070b1c !important; border-color: #ffffff33; }
+  :root[data-theme='dark'] .prose pre span { color: var(--shiki-dark) !important; }
+  :root[data-theme='dark'] .prose pre { color: var(--shiki-dark) !important; }
+  .prose hr { border: 0; border-top: 2px solid var(--rule); }
+</style>

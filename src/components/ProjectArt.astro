@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+interface Props { p: Project; sizes?: string; eager?: boolean; widths?: number[] }
+const { p, sizes = '(max-width: 760px) 92vw, 620px', eager = false, widths = [480, 800, 1200] } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*', { eager: true });
+const img = p.image ? files[`../assets/projects/${p.image}`]?.default : undefined;
+
+// Small seeded random numbers, so the drawing is the same in every build.
+let s = 11;
+const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const dots = Array.from({ length: 54 }, () => { const x = 40 + r() * 720, y = 40 + r() * 420; return { x, y, on: y > 470 - x * 0.62 + (r() - 0.5) * 90 }; });
+---
+{img && <Image src={img} alt={p.imageAlt ?? p.title} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} quality={78} class="shot" />}
+{p.art === 'faces' && (
+  <svg viewBox="0 0 800 500" role="img" aria-label="Drawing of three faces found and matched by the camera" class="shot">
+    <path d="M0 0h800v500H0z" fill="#1b3fa0" />
+    {[[150, 262, '#ffc629', '#7a1c2e', 0.98], [400, 226, '#f7e3b0', '#15130c', 1.12], [650, 270, '#ee4327', '#122f7e', 0.92]].map(([x, y, a, b, k]) => (
+      <g transform={`translate(${x} ${y}) scale(${k})`}>
+        <path d="M-108 250q4-116 108-116t108 116z" fill={b as string} />
+        <path d="M-26 70h52v78q-26 26-52 0z" fill={a as string} /><path d="M0 78h26v70q-12 12-26 13z" fill="#0002" />
+        <path d="M-62-20q0-72 62-72t62 72v34q0 78-62 78t-62-78z" fill={a as string} /><path d="M6-92q56 2 56 72v34q0 76-56 78 30-90 0-184z" fill="#0001" />
+        <path d="M-66-8q-10-96 66-96 78 0 66 96-10-46-40-54-50 14-92 54z" fill="#15130c" />
+        <circle cx="-24" cy="2" r="5.5" fill="#15130c" /><circle cx="24" cy="2" r="5.5" fill="#15130c" /><path d="M-18 44q18 14 36 0" stroke="#15130c" stroke-width="5" stroke-linecap="round" fill="none" />
+        <path d="M-92-88v-34h34M92-88v-34H58M-92 82v34h34M92 82v34H58" stroke="#2fd07f" stroke-width="7" fill="none" />
+        {[[-24, 2], [24, 2], [0, 24], [-18, 45], [18, 45]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="9" fill="none" stroke="#2fd07f" stroke-width="2.6" />)}
+      </g>
+    ))}
+  </svg>
+)}
+{p.art === 'split' && (
+  <svg viewBox="0 0 800 500" role="img" aria-label="Drawing of one face judged by a neural network on the left and a decision tree on the right" class="shot">
+    <path d="M0 0h400v500H0z" fill="#7a1c2e" /><path d="M400 0h400v500H400z" fill="#ffc629" />
+    <g stroke="#ffc629" stroke-width="2.4" opacity=".7">{[110, 200, 290, 380].flatMap((a) => [155, 245, 335].map((b) => <path d={`M60 ${a}L170 ${b}`} />))}</g>
+    {[110, 200, 290, 380].map((y) => <circle cx="60" cy={y} r="15" fill="#ffc629" />)}{[155, 245, 335].map((y) => <circle cx="170" cy={y} r="15" fill="#fff" />)}
+    <path d="M690 120v70M690 190h-56v60M690 190h56v60M634 250v0h-26v66M634 250h26v66M746 250v66" stroke="#15130c" stroke-width="5" fill="none" />
+    <path d="M670 96h40v40h-40zM616 232h36v36h-36zM728 232h36v36h-36z" fill="#15130c" />{[608, 660, 746].map((x) => <circle cx={x} cy="332" r="17" fill="#7a1c2e" />)}
+    <path d="M400 70c-92 0-112 66-108 160 4 98 50 176 108 176z" fill="#f7e3b0" /><path d="M400 70c92 0 112 66 108 160-4 98-50 176-108 176z" fill="#fff" />
+    <path d="M284 232c-12-120 40-182 116-182s128 62 116 182c-14-62-40-92-70-104-56 18-124 34-162 104z" fill="#15130c" />
+    <circle cx="358" cy="238" r="9" fill="#15130c" /><circle cx="442" cy="238" r="9" fill="#15130c" /><path d="M366 326q34 26 68 0" stroke="#15130c" stroke-width="8" stroke-linecap="round" fill="none" /><path d="M400 50v356" stroke="#15130c" stroke-width="4" stroke-dasharray="10 10" />
+  </svg>
+)}
+{p.art === 'boundary' && (
+  <svg viewBox="0 0 800 500" role="img" aria-label="Scatter of data points divided by a straight decision line" class="shot">
+    <path d="M0 0h800v500H0z" fill="#0b6b4f" /><path d="M40 470L760 24V500H0v-6z" fill="#0d7d5d" />
+    {dots.map((d) => (d.on ? <circle cx={d.x} cy={d.y} r="11" fill="#ffc629" /> : <path d={`M${d.x - 9} ${d.y - 9}h18v18h-18z`} fill="#fff" />))}
+    <path d="M10 488L790 5" stroke="#15130c" stroke-width="8" /><path d="M10 488L790 5" stroke="#fff" stroke-width="2.5" stroke-dasharray="14 12" />
+  </svg>
+)}
+{p.art === 'sockets' && (
+  <svg viewBox="0 0 800 500" role="img" aria-label="Drawing of a client terminal and a server terminal joined by a cable" class="shot">
+    <path d="M0 0h800v500H0z" fill="#ee4327" />
+    <path d="M190 370c0 90 420 90 420 0" stroke="#15130c" stroke-width="16" fill="none" /><path d="M190 370c0 90 420 90 420 0" stroke="#ffc629" stroke-width="6" fill="none" stroke-dasharray="22 20" />
+    {[[50, 'client', ['> hello', '< hi, who is this?', '> client 1']], [450, 'server', ['port 8080 open', '< hello', '> hi, who is this?']]].map(([x, t, l]) => (
+      <g transform={`translate(${x} 96)`}>
+        <path d="M0 14q0-14 14-14h272q14 0 14 14v218q0 14-14 14H14q-14 0-14-14z" fill="#15130c" /><path d="M14 44h272v188H14z" fill="#0b1026" /><path d="M110 246h80l10 32h-100z" fill="#15130c" />
+        <text x="20" y="31" fill="#ffc629" font-size="19" font-weight="700">{t}</text>
+        {(l as string[]).map((q, i) => <text x="30" y={86 + i * 40} fill={i === 1 ? '#2fd07f' : '#f6f2e4'} font-size="22" font-weight="600">{q}</text>)}
+        <path d="M30 188h14v20H30z" fill="#ffc629" />
+      </g>
+    ))}
+  </svg>
+)}
+<style>
+  .shot { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+</style>

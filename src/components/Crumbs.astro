@@ -1,0 +1,6 @@
+---
+import { link } from '../lib/url';
+interface Props { items: { name: string; path?: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href={link('/')}>Home</a></li>{items.map((i) => <li>{i.path ? <a href={link(i.path)}>{i.name}</a> : <span aria-current="page">{i.name}</span>}</li>)}</ol></nav>

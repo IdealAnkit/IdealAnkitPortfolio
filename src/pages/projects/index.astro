@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Board from '../../components/Board.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+import { projects, liveProjects } from '../../data/projects';
+import { link } from '../../lib/url';
+import { crumbs, projectList } from '../../lib/schema';
+const title = 'Projects by Ankit Kumar | AI, Full-Stack, ML and Mobile Apps';
+const description = `${projects.length} projects by software developer Ankit Kumar, ${liveProjects.length} of them live: a RAG assistant with page citations, an ERP graph explorer, real-time chat, face recognition and more.`;
+---
+<Base title={title} description={description} path="/projects/" image="projects" nodes={[crumbs([{ name: 'Projects', path: '/projects/' }]), projectList(projects)]}>
+  <header class="head on-blue"><div class="wrap">
+    <Crumbs items={[{ name: 'Projects' }]} />
+    <h1>Projects</h1>
+    <p class="lede">{projects.length} things I have built, from a RAG assistant to a chat program in plain C. {liveProjects.length} are live, so you can use them right now.</p>
+  </div></header>
+  <Board level="page" />
+  <section class="band" aria-labelledby="open"><div class="wrap">
+    <h2 id="open">Open one right now</h2>
+    <ul class="live">
+      {liveProjects.map((p, i) => (
+        <li class="rise" style={`--w:${(i % 2) * 0.08}s`}>
+          <a class="pic" href={link(`/projects/${p.slug}/`)} tabindex="-1" aria-hidden="true"><ProjectArt p={p} /></a>
+          <h3><a href={link(`/projects/${p.slug}/`)}>{p.title}</a></h3>
+          <p>{p.summary}</p>
+          <p class="go"><a class="lamp" href={p.live}>Open live app</a> <a href={p.repo}>Source code</a></p>
+        </li>
+      ))}
+    </ul>
+  </div></section>
+</Base>
+<style>
+  .head { padding-bottom: 0; }
+  .head + :global(.board) { padding-top: clamp(28px, 4vw, 52px); }
+  .live { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 72px) clamp(24px, 4vw, 56px); margin-top: clamp(28px, 4vw, 56px); }
+  .pic { display: block; aspect-ratio: 16 / 9.6; border: 8px solid #15130c; border-radius: 26px; overflow: hidden; margin-bottom: 18px; transition: transform .3s, box-shadow .3s; }
+  .pic:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 var(--yellow); }
+  h3 a { color: inherit; text-decoration: none; } h3 a:hover { text-decoration: underline; }
+  li p { margin-top: 8px; }
+  .go { display: flex; flex-wrap: wrap; gap: 6px 24px; font-weight: 700; }
+  @media (max-width: 760px) { .live { grid-template-columns: minmax(0, 1fr); } }
+</style>

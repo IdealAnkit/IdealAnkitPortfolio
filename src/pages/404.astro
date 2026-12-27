@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { link } from '../lib/url';
+---
+<Base title="Page not found | Ankit Kumar" description="This page does not exist. Go back to the projects, writing or contact page." path="/404/" noindex>
+  <section class="on-yellow miss"><div class="wrap">
+    <p class="code" aria-hidden="true">404</p>
+    <h1>This train does not stop here</h1>
+    <p class="lede">The page you asked for has moved or never existed.</p>
+    <p class="row"><a class="btn" href={link('/')}>Back to the start</a><a class="btn line" href={link('/projects/')}>Projects</a><a class="btn line" href={link('/blog/')}>Writing</a></p>
+  </div></section>
+</Base>
+<style>
+  .miss { min-height: 82vh; display: grid; align-items: center; padding-block: 130px 70px; }
+  .code { width: max-content; padding: .16em .4em 0; border: 6px solid #15130c; border-radius: 14px; font-size: clamp(90px, 18vw, 230px); font-weight: 800; line-height: .95; letter-spacing: -.02em; animation: sway 3.2s ease-in-out infinite alternate; transform-origin: 50% -40px; }
+  h1 { font-size: clamp(38px, 5.4vw, 76px); margin-top: 26px; } .lede { margin-top: 12px; } .row { margin-top: 26px; }
+  @keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+  @media (prefers-reduced-motion: reduce) { .code { animation: none; } }
+</style>

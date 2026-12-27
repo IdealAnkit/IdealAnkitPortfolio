@@ -32,9 +32,20 @@ jobs:
       - name: Build portfolio
         run: npm run build
 
+      - name: Check links, titles and structured data
+        run: npm run check
+
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./dist
+
+      # Tells Bing and other IndexNow search engines which pages to read again. The key is public by design.
+      - name: Tell search engines
+        continue-on-error: true
+        run: |
+          sleep 90
+          grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -R . | jq -s '{host: "idealankit.in", key: "cd962e2b49b6321157b39aa004236ab5", urlList: .}' > urls.json
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @urls.json -w '%{http_code}\n'

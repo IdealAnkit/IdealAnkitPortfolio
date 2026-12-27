@@ -1,0 +1,88 @@
+---
+import { faq } from '../data/faq';
+import { link } from '../lib/url';
+const data = faq.map((f) => ({ q: f.q, a: f.a, w: f.words, h: f.href ? link(f.href) : '', c: f.cta ?? '' }));
+const quick = faq.map((f, i) => ({ ...f, i })).filter((f) => f.home);
+---
+<section class="on-yellow band enquiry" id="enquiry" aria-labelledby="en">
+  <div class="wrap">
+    <div class="grid">
+      <div class="ask">
+        <p class="hindi" lang="hi">पूछताछ</p>
+        <h2 id="en">May I help you?</h2>
+        <p class="lede">Ask the counter anything about me or my work. Every answer here was written in advance, so nothing is made up.</p>
+        <form id="ask">
+          <label for="q">Your question</label>
+          <div class="line"><input id="q" name="q" type="text" autocomplete="off" placeholder="What AI work have you done?" maxlength="160" /><button class="btn" type="submit">Ask</button></div>
+        </form>
+        <ul class="quick" aria-label="Common questions">
+          {quick.map((f) => <li><button type="button" data-q={f.i}>{f.q}</button></li>)}
+        </ul>
+      </div>
+      <div class="counter">
+        <div class="sign">Enquiry</div>
+        <div class="glass">
+          <div class="slip" id="slip" role="status">
+            <p class="sq">{faq[0].q}</p>
+            <p class="sa">{faq[0].a}</p>
+            <a href={link(faq[0].href!)}>{faq[0].cta}</a>
+          </div>
+          <span class="hole" aria-hidden="true"></span>
+        </div>
+        <div class="shelf" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="all">
+      <h3>All questions</h3>
+      <div class="cols">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+            {f.href && <a href={link(f.href)}>{f.cta}</a>}
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="answers" set:html={JSON.stringify(data)} />
+</section>
+<script>
+  import '../scripts/enquiry';
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .hindi { font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.2; }
+  .lede { margin-top: 16px; font-weight: 500; }
+  form { margin-top: 28px; }
+  label { font-weight: 700; }
+  .line { display: flex; gap: 10px; margin-top: 6px; }
+  input { flex: 1; min-height: 56px; padding: 8px 18px 4px; border: 3px solid #15130c; border-radius: 6px; background: #fff; color: #15130c; font-size: 19px; font-weight: 500; }
+  input::placeholder { color: #6b675c; }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .quick button { min-height: 44px; padding: 6px 14px 3px; border: 2px solid #15130c; border-radius: 6px; background: none; font-weight: 600; font-size: 17px; text-align: left; }
+  .quick button:hover { background: #15130c; color: #ffc629; }
+
+  .counter { position: relative; }
+  .sign { position: relative; z-index: 1; width: max-content; margin: 0 auto -4px; padding: 10px 34px 4px; background: #7a1c2e; color: #fff; border: 5px solid #15130c; border-radius: 10px 10px 0 0; font-size: 30px; font-weight: 800; }
+  .glass { position: relative; min-height: 440px; padding: 60px 34px 96px; border: 12px solid #15130c; border-radius: 160px 160px 14px 14px; background: linear-gradient(115deg, #ffffff26 0 18%, transparent 18% 25%, #ffffff1c 25% 31%, transparent 31%), #1b3fa0; display: grid; align-items: end; }
+  .slip { background: #fff; color: #15130c; padding: 22px 26px 20px; border-radius: 4px; box-shadow: 0 10px 30px #0004; -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 100% / 16px 8px repeat-x; mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 100% / 16px 8px repeat-x; }
+  .slip .sq { font-weight: 800; font-size: 21px; line-height: 1.15; margin-bottom: 8px; }
+  .slip .sa { font-size: 18px; line-height: 1.45; }
+  .slip a { display: inline-block; margin: 10px 0 8px; font-weight: 700; color: #1b3fa0; }
+  .slip:global(.new) { animation: print .5s steps(12); }
+  @keyframes print { from { clip-path: inset(0 0 100% 0); transform: translateY(34px); } to { clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .slip:global(.new) { animation: none; } }
+  .hole { position: absolute; left: 50%; bottom: -12px; width: 150px; height: 66px; margin-left: -75px; border: 10px solid #15130c; border-bottom: 0; border-radius: 80px 80px 0 0; background: #0b1026; }
+  .shelf { height: 26px; margin: 0 -18px; background: #7a1c2e; border: 5px solid #15130c; border-radius: 6px; }
+
+  .all { margin-top: clamp(48px, 6vw, 84px); }
+  .cols { columns: 2; column-gap: clamp(24px, 4vw, 64px); margin-top: 14px; }
+  details { break-inside: avoid; border-top: 2px solid #15130c40; }
+  summary { padding: 15px 40px 11px 0; font-weight: 700; font-size: 19px; line-height: 1.25; cursor: pointer; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; position: absolute; right: 6px; top: 22px; width: 11px; height: 11px; border: solid #15130c; border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .2s; }
+  details[open] summary::after { transform: translateY(5px) rotate(-135deg); }
+  details p { padding-bottom: 8px; } details a { display: inline-block; font-weight: 700; margin-bottom: 18px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .cols { columns: 1; } .glass { padding: 60px 16px 84px; border-radius: 110px 110px 14px 14px; } }
+</style>

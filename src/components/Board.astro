@@ -1,0 +1,86 @@
+---
+import { projects, kinds, liveProjects } from '../data/projects';
+import { link } from '../lib/url';
+import ProjectArt from './ProjectArt.astro';
+interface Props { level?: 'home' | 'page' }
+const { level = 'home' } = Astro.props;
+const count = (k: string) => (k === 'all' ? projects.length : projects.filter((p) => p.kinds.includes(k as never)).length);
+---
+<section class="on-blue band board" id="projects" aria-labelledby="dep">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        {level === 'home'
+          ? <h2 id="dep">Departures: {projects.length} projects, {liveProjects.length} running live</h2>
+          : <h2 id="dep" class="vh">Project board</h2>}
+        <p class="lede">Pick a train. Each one opens a short story of what I built, how it works and where the code is.</p>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      {kinds.map((k) => <button type="button" data-kind={k.id} aria-pressed={k.id === 'all' ? 'true' : 'false'}>{k.label} <span>{count(k.id)}</span></button>)}
+    </div>
+    <div class="hall">
+      <div class="panel">
+        <div class="cap" aria-hidden="true"><span>Year</span><span>Project</span><span class="s">Built with</span><span>Status</span></div>
+        <ol>
+          {projects.map((p, i) => (
+            <li data-kinds={p.kinds.join(' ')} data-i={i}>
+              <a href={link(`/projects/${p.slug}/`)}>
+                <span class="flap y" data-flap>{p.year}</span>
+                <span class="flap t" data-flap>{p.short}</span>
+                <span class="flap s" data-flap>{p.board}</span>
+                <span class:list={['st', { live: p.live }]}>{p.live ? 'Live' : 'Code'}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="window" aria-hidden="true">
+        {projects.map((p, i) => <div class:list={['view', { on: i === 0 }]} data-i={i}><ProjectArt p={p} widths={[480, 800]} sizes="460px" /></div>)}
+        <p id="peek">{projects[0].summary}</p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="peeks" set:html={JSON.stringify(projects.map((p) => p.summary))} />
+</section>
+<script>
+  import '../scripts/board';
+</script>
+<style>
+  .top { display: flex; justify-content: space-between; gap: 32px; align-items: end; }
+  h2 { max-width: 20ch; }
+  .lede { margin-top: 18px; color: var(--muted); max-width: 46ch; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(24px, 3.4vw, 44px) 0 16px; }
+  .filters button { min-height: 46px; padding: 6px 16px 3px; border: 2px solid #ffffff66; border-radius: 6px; background: none; font-weight: 700; }
+  .filters button span { opacity: .7; font-weight: 500; margin-left: 4px; }
+  .filters button:hover { border-color: #fff; }
+  .filters button[aria-pressed='true'] { background: var(--yellow); border-color: var(--yellow); color: #15130c; }
+  .hall { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .panel { background: #0a0c12; border: 10px solid #15130c; border-radius: 12px; box-shadow: 0 18px 50px #0006; padding: 8px; }
+  .cap, li a { display: grid; grid-template-columns: 72px minmax(0, 1.25fr) minmax(0, 1.2fr) 76px; gap: 6px; align-items: center; }
+  .cap { padding: 8px 10px 8px; color: #ffc629; font-weight: 700; font-size: 16px; }
+  li + li { margin-top: 5px; }
+  li[hidden] { display: none; }
+  li a { color: #f6f2e4; text-decoration: none; font-weight: 600; font-size: clamp(17px, 1.5vw, 21px); line-height: 1; border-radius: 5px; }
+  .flap { position: relative; display: block; background: linear-gradient(#2a2e3a 0 49.5%, #14161d 49.5% 52%, #20232d 52%); border-radius: 4px; padding: 13px 12px 9px; min-height: 42px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-stretch: 90%; font-variant-numeric: tabular-nums; }
+  .t { font-weight: 800; color: #fff; }
+  li .s { color: #c9cede; font-weight: 500; }
+  .st { text-align: center; padding: 12px 4px 8px; border-radius: 4px; background: #262a35; color: #ffc629; font-weight: 700; }
+  .st.live { background: #0f7a4b; color: #fff; }
+  li a:hover .flap, li a:focus-visible .flap { background: linear-gradient(#ffd257 0 49%, #a87a00 49% 52%, #ffc629 52%); color: #15130c; }
+  .flap.go { animation: flap .16s linear infinite; }
+  @keyframes flap { 50% { transform: scaleY(.9); } }
+
+  .window { position: sticky; top: 92px; background: #f6f2e4; color: #15130c; border: 10px solid #15130c; border-radius: 34px; overflow: hidden; box-shadow: 0 18px 50px #0006; display: grid; }
+  .view { grid-area: 1 / 1; aspect-ratio: 16 / 11; opacity: 0; transform: translateX(8%); transition: opacity .3s, transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .view.on { opacity: 1; transform: none; }
+  #peek { padding: 18px 22px 22px; font-weight: 500; line-height: 1.4; min-height: 9.6em; font-size: 18px; border-top: 6px solid #ffc629; }
+
+  @media (max-width: 980px) { .hall { grid-template-columns: minmax(0, 1fr); } .window { display: none; } }
+  @media (max-width: 620px) {
+    .panel { border-width: 5px; padding: 5px; margin-inline: -8px; }
+    .cap, li a { grid-template-columns: 58px minmax(0, 1fr) 62px; }
+    .s { display: none !important; }
+    .flap { padding-inline: 9px; }
+  }
+</style>

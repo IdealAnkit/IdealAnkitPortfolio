@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site } from '../data/site';
+import { stops } from '../data/journey';
+import { bySlug } from '../data/projects';
+import { link } from '../lib/url';
+import { crumbs, profilePage } from '../lib/schema';
+const title = 'Ankit Kumar Resume | Software Developer, React, Python, AI';
+const description = 'Resume of Ankit Kumar, software developer in Patna, Bihar: work experience, projects, skills, education and a one-page PDF to download.';
+const jobs = stops.filter((s) => s.type === 'work').reverse();
+const skills = [
+  ['Languages', 'Python, JavaScript, TypeScript, Java, C++, C, SQL'],
+  ['Front end and mobile', 'React, React Native, Expo, Tailwind CSS, React Flow'],
+  ['Back end', 'FastAPI, Node.js, Express, Flask, REST, WebSockets, Server-Sent Events, JWT'],
+  ['AI and ML', 'RAG, tool calling, Gemini API, LangChain, LangGraph, pgvector, PyTorch, TensorFlow, OpenCV, YOLOv8, Whisper'],
+  ['Data and deployment', 'PostgreSQL, MongoDB, MySQL, Docker, Linux, Nginx, GitHub Actions, Vercel, Render'],
+];
+const picks = ['erp-graph-explorer', 'cortexai-agent', 'world-chat', 'multi-face-recognition-attendance', 'tcp-chat-in-c'].map((s) => bySlug(s)!);
+---
+<Base title={title} description={description} path="/resume/" type="profile" image="resume" nodes={[crumbs([{ name: 'Resume', path: '/resume/' }]), profilePage('/resume/', title)]}>
+  <div class="wrap page">
+    <div class="no-print"><Crumbs items={[{ name: 'Resume' }]} /></div>
+    <div class="top">
+      <div><h1>Ankit Kumar</h1><p class="lede">Software developer: full-stack web, mobile and AI</p>
+        <p class="links"><a href={`mailto:${site.email}`}>{site.email}</a> <a href={site.social.linkedin}>LinkedIn</a> <a href={site.social.github}>GitHub</a> <a href={site.social.leetcode}>LeetCode</a> <span>{site.city}, {site.region}</span></p></div>
+      <p class="row no-print"><a class="btn" href={link('/Ankit-Kumar-Resume.pdf')}>Download PDF</a></p>
+    </div>
+    <section><h2>Experience</h2><div>{jobs.map((j) => <article><h3>{j.title}, {j.place.replace(', Government of Bihar, Patna', ', Bihar')}</h3><p class="when">{j.when}</p><p>{j.text}</p>{j.points && <ul>{j.points.map((x) => <li>{x}</li>)}</ul>}</article>)}</div></section>
+    <section><h2>Projects</h2><div>{picks.map((p) => <article><h3><a href={link(`/projects/${p.slug}/`)}>{p.title}</a></h3><p class="when">{p.stack.join(', ')}</p><p>{p.summary}</p></article>)}</div></section>
+    <section><h2>Skills</h2><dl>{skills.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+    <section><h2>Education</h2><div><article><h3>B.Tech in Computer Science and Engineering, {site.college}</h3><p class="when">Nov 2022 to May 2026, CGPA {site.cgpa}</p></article></div></section>
+    <section><h2>Achievements</h2><div><ul class="plain"><li>{site.leetcode.total} LeetCode problems solved, {site.leetcode.hard} of them hard</li><li>Oracle Cloud Infrastructure 2025 AI Foundations Associate</li><li>NPTEL Programming in Java, top 1%</li><li>TCS NQT 2026 Digital candidate</li><li>Full-stack web development training at NIELIT Patna, grade S</li></ul></div></section>
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(110px, 11vw, 150px) clamp(56px, 7vw, 100px); }
+  h1 { font-size: clamp(44px, 6vw, 84px); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; padding-bottom: 26px; }
+  .lede { margin-top: 8px; font-weight: 600; } .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; }
+  section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 40px; padding: 28px 0; border-top: 3px solid var(--ink); }
+  h2 { font-size: 28px; font-stretch: 100%; }
+  article + article { margin-top: 26px; } h3 { font-size: 22px; } .when { color: var(--muted); margin: 3px 0 6px; line-height: 1.35; }
+  ul { list-style: disc; padding-left: 1.2em; margin-top: 8px; display: grid; gap: 5px; } li::marker { color: var(--red); } .plain { margin-top: 0; }
+  dl { display: grid; gap: 12px; } dt { font-weight: 700; }
+  @media (max-width: 760px) { section { grid-template-columns: minmax(0, 1fr); } }
+  @media print { .page { padding: 0; } section { padding: 12px 0; break-inside: auto; } h1 { font-size: 40px; } }
+</style>
