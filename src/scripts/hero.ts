@@ -78,28 +78,37 @@ const lines: [string, string][] = [
   ['hi-IN', 'यात्रीगण कृपया ध्यान दें। अंकित एक्सप्रेस आपका स्वागत करती है।'],
   ['en-IN', 'May I have your attention please. This is the Ankit Express, carrying web apps, mobile apps and A I projects. Next stop: projects.'],
 ];
-const hush = () => { speechSynthesis?.cancel(); announce.setAttribute('aria-pressed', 'false'); caption.textContent = ''; };
-announce.addEventListener('click', () => {
+let turn = 0; // goes up on every start and stop, so an old announcement can never change a newer one
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+const show = ([lang, text]: [string, string]) => { caption.lang = lang; caption.textContent = text.replace('A I', 'AI'); };
+const hush = () => { turn++; window.speechSynthesis?.cancel(); announce.setAttribute('aria-pressed', 'false'); caption.textContent = ''; };
+
+/** Speaks one line. Some phones report "finished" at once or never, so the text on screen does not depend on it. */
+const speak = ([lang, text]: [string, string]) => new Promise<void>((done) => {
+  const voices = window.speechSynthesis?.getVoices() ?? [];
+  const same = voices.filter((v) => v.lang.slice(0, 2) === lang.slice(0, 2));
+  const voice = same.find((v) => v.lang.endsWith('IN')) ?? same[0];
+  if (!voice) return done();
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = voice; u.lang = voice.lang; u.rate = 0.92;
+  u.onend = u.onerror = () => done();
+  setTimeout(done, 16000);
+  speechSynthesis.speak(u);
+});
+
+announce.addEventListener('click', async () => {
   if (announce.getAttribute('aria-pressed') === 'true') return hush();
+  const mine = ++turn;
   announce.setAttribute('aria-pressed', 'true');
-  [659, 523, 587, 392].forEach((f, i) => tone(f, i * 0.42, 0.6, 'sine', 0.14));
-  const say = (i: number) => {
-    if (announce.getAttribute('aria-pressed') !== 'true') return;
-    if (i >= lines.length) return hush();
-    const [lang, text] = lines[i];
-    caption.lang = lang;
-    caption.textContent = text.replace('A I', 'AI');
-    const voice = window.speechSynthesis?.getVoices().find((v) => v.lang.replace('_', '-').startsWith(lang.slice(0, 2)) && (lang !== 'en-IN' || v.lang.includes('IN')))
-      ?? window.speechSynthesis?.getVoices().find((v) => v.lang.startsWith(lang.slice(0, 2)));
-    if (!voice) { setTimeout(() => say(i + 1), 4200); return; }
-    const u = new SpeechSynthesisUtterance(text);
-    u.voice = voice; u.lang = voice.lang; u.rate = 0.92;
-    let done = false;
-    const next = () => { if (!done) { done = true; setTimeout(() => say(i + 1), 350); } };
-    u.onend = next; u.onerror = next;
-    setTimeout(next, 14000);
-    speechSynthesis.speak(u);
-  };
-  setTimeout(() => say(0), 1900);
+  show(lines[0]); // the words appear at once, the voice follows after the chime
+  try { [659, 523, 587, 392].forEach((f, i) => tone(f, i * 0.42, 0.6, 'sine', 0.14)); } catch { /* no sound on this device */ }
+  await wait(1900);
+  for (const line of lines) {
+    if (mine !== turn) return;
+    show(line);
+    await Promise.all([speak(line), wait(1800 + line[1].length * 55)]); // at least long enough to read it
+  }
+  await wait(1500);
+  if (mine === turn) hush();
 });
 addEventListener('pagehide', hush);

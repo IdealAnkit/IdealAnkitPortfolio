@@ -102,8 +102,9 @@ const layers = [
   :global([data-theme='dark']) .btn { --paper: #15130c; }
   .btn.line { background: var(--sky-b); }
 
-  .desk { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; color: #f6f2e4; --focus: #ffc629; }
-  .desk .wrap { height: 100%; display: flex; align-items: center; gap: 14px 18px; }
+  .desk { position: absolute; left: 0; right: 0; bottom: 0; color: #f6f2e4; --focus: #ffc629; }
+  .desk .wrap { min-height: 76px; display: flex; align-items: center; gap: 14px 18px; }
+  .desk :is(label, output, button) { flex: none; }
   .desk label { font-weight: 700; white-space: nowrap; }
   .desk output { font-weight: 700; color: #ffc629; min-width: 5.4em; font-variant-numeric: tabular-nums; }
   .desk button { min-height: 44px; padding: 4px 18px 2px; border: 2px solid #f6f2e4; border-radius: 6px; background: none; font-weight: 700; white-space: nowrap; }
@@ -113,18 +114,24 @@ const layers = [
   .desk input::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #2fd07f, #ffc629 60%, #ee4327); }
   .desk input::-webkit-slider-thumb { appearance: none; width: 22px; height: 38px; margin-top: -14px; border-radius: 5px; background: #f6f2e4; border: 4px solid #ee4327; }
   .desk input::-moz-range-thumb { width: 16px; height: 32px; border-radius: 5px; background: #f6f2e4; border: 4px solid #ee4327; }
-  #caption { margin-left: auto; font-size: 16px; line-height: 1.25; color: #ffe08a; max-width: 38ch; text-align: right; }
+  #caption { margin-left: auto; font-family: Anek, 'Anek Say', sans-serif; font-size: 17px; font-weight: 600; line-height: 1.25; color: #ffd257; max-width: 40ch; text-align: right; }
 
+  /* Not enough room beside the buttons: the words get their own lit board on top of the controls. */
+  @media (max-width: 1240px) {
+    .desk .wrap { flex-wrap: wrap; align-content: end; }
+    .desk input { flex: 1 1 120px; max-width: 280px; }
+    #caption { order: -1; flex: 1 0 100%; max-width: none; margin: 0 0 6px; padding: 12px 18px 9px; border: 3px solid #ffc629; border-radius: 8px; background: #05070f; font-size: 19px; text-align: left; }
+    #caption:empty { position: absolute; visibility: hidden; }
+  }
   @media (max-width: 760px) {
     .hero { height: max(680px, 100svh); }
     .scene { --u: clamp(150px, 27svh, 230px); --desk: 112px; }
     .train { right: 5%; height: calc(var(--u) * .5); }
     .sun { right: 6%; width: calc(var(--u) * .62); bottom: calc(var(--desk) + var(--u) * .7); }
-    .desk { height: 112px; }
-    .desk .wrap { flex-wrap: wrap; align-content: center; gap: 4px 12px; }
-    .desk input { flex: 1 1 110px; width: auto; }
-    .desk button { flex: 1 1 40%; min-height: 44px; }
-    #caption { position: absolute; bottom: 100%; left: var(--gut); right: var(--gut); margin: 0 0 8px; max-width: none; text-align: left; background: #05070f; border-radius: 6px; }
-    #caption:not(:empty) { padding: 8px 12px; }
+    .desk .wrap { min-height: 112px; padding-bottom: 10px; gap: 4px 12px; }
+    .desk input { flex: 1 1 50px; width: auto; max-width: none; }
+    .desk output { min-width: 4.7em; }
+    .desk button { flex: 1 1 40%; padding-inline: 8px; }
+    #caption { margin-bottom: 10px; padding: 11px 14px 8px; font-size: 18px; }
   }
 </style>

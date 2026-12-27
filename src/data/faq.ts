@@ -64,9 +64,9 @@ export const faq: QA[] = [
   },
   {
     q: 'What certifications does Ankit have?',
-    a: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate, NPTEL Programming in Java (top 1%), three CCNA courses from Cisco Networking Academy, full-stack web development training from NIELIT Patna (grade S), Cisco Python Essentials 1 and 2, and IBM SkillsBuild badges in AI and web fundamentals. The face recognition project also won third prize at the District Science Fair 2025 in Purnea.',
+    a: 'Ankit was in the top 1% of NPTEL Programming in Java (IIT Kharagpur, 2024), qualified for the Digital category in TCS NQT 2026, and is an Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate. There are also certificates in cloud computing (NPTEL), three CCNA courses and Python Essentials (Cisco), AI, web and cybersecurity (IBM SkillsBuild), Azure AI learning paths (Microsoft Learn) and full-stack web development (NIELIT Patna, grade S). The face recognition project won third prize at the District Science Fair 2025 in Purnea. Almost every one has a link to check it.',
     href: '/about/#certificates', cta: 'See all certificates',
-    words: 'certificate certificates certification certifications certified oracle cisco ccna nptel nielit ibm course courses credential',
+    words: 'certificate certificates certification certifications certified oracle cisco ccna nptel nielit ibm microsoft azure credly badge badges tcs nqt digital award awards prize topper achievement achievements verify proof course courses credential',
   },
   {
     q: 'How many LeetCode problems has Ankit solved?',

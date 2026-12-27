@@ -30,7 +30,7 @@ const picks = ['erp-graph-explorer', 'cortexai-agent', 'world-chat', 'multi-face
     <section><h2>Projects</h2><div>{picks.map((p) => <article><h3><a href={link(`/projects/${p.slug}/`)}>{p.title}</a></h3><p class="when">{p.stack.join(', ')}</p><p>{p.summary}</p></article>)}</div></section>
     <section><h2>Skills</h2><dl>{skills.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
     <section><h2>Education</h2><div><article><h3>B.Tech in Computer Science and Engineering, {site.college}</h3><p class="when">Nov 2022 to May 2026, CGPA {site.cgpa}</p></article></div></section>
-    <section><h2>Achievements</h2><div><ul class="plain"><li>{site.leetcode.total} LeetCode problems solved, {site.leetcode.hard} of them hard</li><li>Oracle Cloud Infrastructure 2025 AI Foundations Associate</li><li>NPTEL Programming in Java, top 1%</li><li>TCS NQT 2026 Digital candidate</li><li>Full-stack web development training at NIELIT Patna, grade S</li></ul></div></section>
+    <section><h2>Achievements</h2><div><ul class="plain"><li>{site.leetcode.total} LeetCode problems solved, {site.leetcode.hard} of them hard</li><li>Oracle Cloud Infrastructure 2025 AI Foundations Associate</li><li>NPTEL Programming in Java, top 1%, score 85%</li><li>TCS NQT 2026, qualified for the Digital category</li><li>Third prize, District Science Fair 2025, for the face recognition project</li><li>Full-stack web development training at NIELIT Patna, grade S</li><li><a href={link('/about/#certificates')}>All certificates, with links to check them</a></li></ul></div></section>
   </div>
 </Base>
 <style>

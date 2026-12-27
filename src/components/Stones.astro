@@ -1,19 +1,20 @@
 ---
 import { site } from '../data/site';
 import { liveProjects } from '../data/projects';
-import { certs } from '../data/journey';
+import { certCount } from '../data/journey';
+import { link } from '../lib/url';
 const stones = [
   { n: String(liveProjects.length), t: 'projects running live', href: '#projects' },
   { n: String(site.leetcode.total), t: 'LeetCode problems solved', href: site.social.leetcode },
   { n: site.cgpa, t: 'CGPA in B.Tech CSE' },
-  { n: String(certs.length), t: 'certificates and badges' },
+  { n: String(certCount), t: 'certificates and badges', href: link('/about/#certificates') },
 ];
 ---
 <ul class="stones">
   {stones.map((s, i) => (
     <li class="rise" style={`--w:${i * 0.08}s`}>
       <span class="n">{s.n}</span>
-      <span class="t">{s.href?.startsWith('http') ? <a href={s.href}>{s.t}</a> : s.t}</span>
+      <span class="t">{s.href ? <a href={s.href}>{s.t}</a> : s.t}</span>
     </li>
   ))}
 </ul>

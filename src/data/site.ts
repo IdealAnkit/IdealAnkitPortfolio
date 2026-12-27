@@ -26,6 +26,7 @@ export const site = {
     x: 'https://x.com/Ideal_Ankit_',
     instagram: 'https://www.instagram.com/ideal_ankit_/',
     mslearn: 'https://learn.microsoft.com/en-us/users/idealankit/',
+    credly: 'https://www.credly.com/users/idealankit',
   },
 };
 

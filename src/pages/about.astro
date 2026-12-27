@@ -4,11 +4,11 @@ import Crumbs from '../components/Crumbs.astro';
 import WindowSeat from '../components/WindowSeat.astro';
 import Route from '../components/Route.astro';
 import { site } from '../data/site';
-import { certs } from '../data/journey';
+import Certificates from '../components/Certificates.astro';
 import { link } from '../lib/url';
 import { crumbs, profilePage } from '../lib/schema';
 const title = 'About Ankit Kumar | Software Developer from Bihar, India';
-const description = 'Ankit Kumar (IdealAnkit) is a software developer and AI engineer from Bihar: B.Tech CSE 2026, 874 LeetCode problems solved, and Oracle, Cisco and IBM certificates.';
+const description = 'Ankit Kumar (IdealAnkit), software developer and AI engineer from Bihar: B.Tech CSE 2026, 874 LeetCode problems, NPTEL Java top 1%, Oracle, Cisco and IBM certificates.';
 const lc = site.leetcode;
 const levels = [{ n: lc.easy, t: 'easy', c: '#2fae72' }, { n: lc.medium, t: 'medium', c: '#ffc629' }, { n: lc.hard, t: 'hard', c: '#e8432a' }];
 const facts = [
@@ -55,13 +55,7 @@ const facts = [
 
   <Route heading="Every stop so far" />
 
-  <section class="band soft" id="certificates" aria-labelledby="ce"><div class="wrap">
-    <h2 id="ce">Certificates</h2>
-    <div class="table" tabindex="0"><table>
-      <thead><tr><th scope="col">Certificate</th><th scope="col">From</th><th scope="col">Date</th></tr></thead>
-      <tbody>{certs.map((c) => <tr><td>{c.url ? <a href={c.url}>{c.name}</a> : c.name}</td><td>{c.issuer}</td><td class="d">{c.date}</td></tr>)}</tbody>
-    </table></div>
-  </div></section>
+  <Certificates />
 </Base>
 <style>
   .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
@@ -74,8 +68,6 @@ const facts = [
   .bar { display: flex; margin-top: 34px; border: 5px solid #15130c; border-radius: 10px; overflow: hidden; color: #15130c; }
   .bar li { padding: 22px 16px 14px; display: grid; line-height: 1; } .bar li + li { border-left: 5px solid #15130c; }
   .bar strong { font-size: clamp(30px, 5vw, 66px); font-weight: 800; font-stretch: 88%; } .bar span { font-weight: 700; margin-top: 4px; }
-  .soft { background: var(--soft); } .table { margin-top: 28px; } .d { white-space: nowrap; }
-  td:first-child { font-weight: 600; min-width: 260px; }
   @media (max-width: 860px) { .top, .two { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { dl div { grid-template-columns: 1fr; } .bar li { padding-inline: 10px; } }
 </style>

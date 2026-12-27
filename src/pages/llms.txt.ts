@@ -16,9 +16,11 @@ Key facts, checked on ${site.leetcode.checked}:
 - Location: ${site.city}, ${site.region}, India
 - Education: B.Tech in Computer Science and Engineering, ${site.college}, 2022 to 2026, CGPA ${site.cgpa}
 - Problem solving: ${site.leetcode.total} LeetCode problems solved (${site.leetcode.easy} easy, ${site.leetcode.medium} medium, ${site.leetcode.hard} hard)
+- Results: top 1% in NPTEL Programming in Java (2024), Digital category in TCS NQT 2026, Oracle AI Foundations Associate (2025), third prize at the District Science Fair 2025
+- Certificates with proof links: ${abs('/about/#certificates')}
 - Available for: small, clearly defined freelance projects
 - Contact: ${site.email}
-- Profiles: [GitHub](${site.social.github}), [LinkedIn](${site.social.linkedin}), [LeetCode](${site.social.leetcode}), [X](${site.social.x})
+- Profiles: [GitHub](${site.social.github}), [LinkedIn](${site.social.linkedin}), [LeetCode](${site.social.leetcode}), [X](${site.social.x}), [Credly](${site.social.credly}), [Microsoft Learn](${site.social.mslearn})
 
 ## Main pages
 

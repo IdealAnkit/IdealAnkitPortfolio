@@ -28,5 +28,8 @@ console.log('latin', a.length);
 // The name is on every page, so it gets its own tiny file.
 console.log(await make('hindi-name', 'अंकित कुमार', { min: 400, max: 800, default: 400 }));
 console.log(await make('hindi-ui', everywhere, 700));
+// The spoken announcement on the home page. Browsers fetch this file only when the text appears.
+const said = [...new Set(await readFile('src/scripts/hero.ts', 'utf8'))].filter((c) => c >= '\u0900' && c <= '\u097F').join('');
+console.log(await make('hindi-say', said, 600));
 console.log(await make('hindi-500', deva, 500));
 console.log(await make('hindi-700', deva, 700));

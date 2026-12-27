@@ -40,14 +40,14 @@ export const person = () => ({
     occupationLocation: { '@type': 'Country', name: 'India' },
     skills: 'React, React Native, Python, FastAPI, Node.js, PostgreSQL, RAG, AI agents, PyTorch, Docker, AWS, Ubuntu Linux',
   },
-  hasCredential: certs.map((c) => ({
+  hasCredential: certs.filter((c) => c.kind !== 'award' || c.proof === 'NPTEL' || c.proof === 'Oracle').map((c) => ({
     '@type': 'EducationalOccupationalCredential',
     name: c.name,
     dateCreated: c.iso,
     recognizedBy: { '@type': 'Organization', name: c.issuer },
-    ...(c.url ? { url: c.url } : {}),
+    ...(c.url ? { url: c.url.startsWith('/') ? abs(c.url) : c.url } : {}),
   })),
-  award: 'Third prize, District Science Fair 2025, Purnea',
+  award: ['Top 1% in NPTEL Programming in Java, 2024', 'Qualified for the Digital category, TCS National Qualifier Test 2026', 'Third prize, District Science Fair 2025, Purnea'],
   sameAs: Object.values(site.social),
 });
 
