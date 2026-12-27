@@ -31,7 +31,7 @@ form.addEventListener('submit', async (e) => {
   body.append('date', new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
   for (const n of ['name', 'email', 'subject', 'message']) body.append(n, f(n).value.trim());
   try {
-    await fetch(form.dataset.url!, { method: 'POST', mode: 'no-cors', body });
+    await fetch(form.action, { method: 'POST', mode: 'no-cors', body });
     draw();
     ticket.classList.add('sent');
     state.textContent = 'Your ticket is on its way. If you do not hear back in two days, please email or use WhatsApp.';

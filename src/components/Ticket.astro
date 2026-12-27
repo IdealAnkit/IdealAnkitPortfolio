@@ -9,7 +9,7 @@ const topics = ['A project for my business', 'A job or role', 'An AI idea', 'Hel
     <div>
       <H id="bk">{heading}</H>
       <p class="lede">Fill in the form and watch your ticket print. It goes straight to me.</p>
-      <form id="ticket-form" data-url={site.formUrl} action={`mailto:${site.email}`} method="post" enctype="text/plain">
+      <form id="ticket-form" action={site.formUrl} method="post">
         <div class="two">
           <p><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="60" /></p>
           <p><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" /></p>
