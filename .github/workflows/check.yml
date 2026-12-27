@@ -1,0 +1,24 @@
+name: Check the site
+
+# Builds and checks every branch except main. It never publishes anything.
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - name: Pages found for search engines
+        run: grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -R . | jq -s '{host:"idealankit.in", urlList:.}' | jq '.urlList | length'
