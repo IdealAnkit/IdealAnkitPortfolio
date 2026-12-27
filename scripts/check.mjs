@@ -18,7 +18,8 @@ const resolve = (url, from) => {
   let u = plain(url);
   if (u.startsWith(site)) u = base + u.slice(site.length);
   if (/^(https?:|mailto:|tel:|data:)/.test(u)) return;
-  const [p, hash] = u.split('#');
+  const [full, hash] = u.split('#');
+  const p = full.split('?')[0]; // "?v=2" only tells browsers that a file changed
   let file = p ? (p.startsWith(base + '/') ? p.slice(base.length) : null) : from;
   if (file === null) return bad.push(`${from}: link leaves the site folder: ${u}`);
   if (file.endsWith('/')) file += 'index.html';

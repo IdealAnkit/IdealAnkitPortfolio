@@ -25,7 +25,8 @@ npm run dev
 | `npm run build` | Builds the site into `dist/` |
 | `npm run check` | Looks for broken links, missing titles and faulty structured data (build first) |
 | `npm run fonts` | Remakes the small font files. Run after changing Hindi text |
-| `npm run og` | Redraws share images and icons. Run after changing a title. Needs Google Chrome |
+| `npm run og` | Redraws share images. Run after changing a title. Needs Google Chrome |
+| `npm run icons` | Makes the site icons from the portrait. Run after changing the photo |
 
 ## Where to change things
 

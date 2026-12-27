@@ -1,4 +1,4 @@
-// Draws the share image for every page (1200 x 630) and the site icons. Needs Google Chrome.
+// Draws the share image for every page (1200 x 630). Needs Google Chrome. Site icons: npm run icons
 // Run after changing titles: npm run og
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
@@ -64,25 +64,4 @@ for (const [i, c] of cards.entries()) {
   console.log(c.name, Math.round(out.length / 1024) + ' KB');
 }
 
-// Icon: a yellow station board with the first letter of the name in Hindi.
-await page.setViewportSize({ width: 512, height: 512 });
-const icon = (pad) => `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Deva;src:url(${deva})}*{margin:0}body{width:512px;height:512px;background:#ffc629;display:grid;place-items:center;overflow:hidden}
-div{width:${512 - pad * 2}px;height:${512 - pad * 2}px;box-sizing:border-box;border:${pad ? 24 : 0}px solid #15130c;border-radius:64px;display:grid;place-items:center;font:700 ${pad ? 330 : 400}px/1 Deva;color:#15130c}span{transform:translateY(13%) scale(.92)}</style><div><span>अं</span></div>`;
-await page.setContent(icon(28));
-await page.evaluate(() => document.fonts.ready);
-const big = await page.screenshot();
 await browser.close();
-for (const [f, s] of [['icon-512', 512], ['icon-192', 192], ['apple-touch-icon', 180], ['favicon-48', 48]]) await sharp(big).resize(s).png({ palette: true }).toFile(`public/${f}.png`);
-// favicon.ico holds three PNGs. Google asks for at least 48 x 48.
-const sizes = [16, 32, 48];
-const pngs = await Promise.all(sizes.map((s) => sharp(big).resize(s).png().toBuffer()));
-const head = Buffer.alloc(6 + 16 * sizes.length);
-head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
-let at = head.length;
-sizes.forEach((s, i) => {
-  const o = 6 + 16 * i;
-  head[o] = s; head[o + 1] = s;
-  head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(pngs[i].length, o + 8); head.writeUInt32LE(at, o + 12);
-  at += pngs[i].length;
-});
-await writeFile('public/favicon.ico', Buffer.concat([head, ...pngs]));
