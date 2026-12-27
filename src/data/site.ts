@@ -9,14 +9,15 @@ export const site = {
   email: 'mrankitkumar1530@gmail.com',
   whatsapp: 'https://wa.me/917903905731',
   phone: '+91-7903905731',
-  city: 'Patna',
-  region: 'Bihar',
+  /** Where Ankit is based now. The home state is a separate fact. */
+  city: 'Delhi NCR',
   country: 'India',
+  homeState: 'Bihar',
   employer: 'Pashupatastra Solutions',
   college: 'Purnea College of Engineering',
   cgpa: '8.79',
   leetcode: { total: 874, easy: 219, medium: 474, hard: 181, checked: '27 December 2026' },
-  updated: '2026-12-27',
+  updated: '2026-12-28',
   formUrl:
     'https://script.google.com/macros/s/AKfycbznnQAYg3m4hYVltO7wFL9GbZkgxWOco2PfGS34YuMfbmWfVtsyN1yRCKJNbA82mAkWrA/exec',
   social: {

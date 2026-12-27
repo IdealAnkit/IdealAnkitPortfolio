@@ -8,12 +8,12 @@ export const GET = async () => {
 
 > ${bio}
 
-Several people share the name Ankit Kumar. This site is about the software developer known as IdealAnkit, from ${site.region}, India, who studied at ${site.college}.
+Several people share the name Ankit Kumar. This site is about the software developer known as IdealAnkit, from ${site.homeState}, India, who studied at ${site.college}.
 
 Key facts, checked on ${site.leetcode.checked}:
 
 - Role: Software Developer at ${site.employer}, since June 2026
-- Location: ${site.city}, ${site.region}, India
+- Location: ${site.city}, ${site.country}
 - Education: B.Tech in Computer Science and Engineering, ${site.college}, 2022 to 2026, CGPA ${site.cgpa}
 - Problem solving: ${site.leetcode.total} LeetCode problems solved (${site.leetcode.easy} easy, ${site.leetcode.medium} medium, ${site.leetcode.hard} hard)
 - Results: top 1% in NPTEL Programming in Java (2024), Digital category in TCS NQT 2026, Oracle AI Foundations Associate (2025), third prize at the District Science Fair 2025

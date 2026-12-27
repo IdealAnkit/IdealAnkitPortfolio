@@ -29,7 +29,7 @@ export const person = () => ({
     name: site.college,
     address: { '@type': 'PostalAddress', addressLocality: 'Purnea', addressRegion: 'Bihar', addressCountry: 'IN' },
   },
-  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'IN' },
   nationality: { '@type': 'Country', name: 'India' },
   knowsLanguage: ['en', 'hi'],
   knowsAbout: [
@@ -134,7 +134,7 @@ export const serviceSchema = () => ({
   telephone: site.phone,
   priceRange: '₹3,000 and up',
   areaServed: ['India', 'Worldwide'],
-  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'IN' },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Services',

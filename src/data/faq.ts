@@ -76,9 +76,9 @@ export const faq: QA[] = [
   },
   {
     q: 'Where is Ankit based?',
-    a: 'Patna, Bihar, India. Ankit studied in Purnea, Bihar, and works with people anywhere online. The time zone is India Standard Time (UTC+5:30).',
+    a: 'Delhi NCR, India. Ankit is from Bihar, studied in Purnea, and works with people anywhere online. The time zone is India Standard Time (UTC+5:30).',
     href: '/contact/', cta: 'Get in touch',
-    words: 'where location city live lives based bihar patna purnea purnia india address timezone time zone remote from',
+    words: 'where location city live lives based delhi ncr bihar patna purnea purnia india address timezone time zone remote from',
   },
   {
     q: 'Which languages does Ankit speak?',

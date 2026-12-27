@@ -7,7 +7,7 @@ import { bySlug } from '../data/projects';
 import { link } from '../lib/url';
 import { crumbs, profilePage } from '../lib/schema';
 const title = 'Ankit Kumar Resume | Software Developer, React, Python, AI';
-const description = 'Resume of Ankit Kumar, software developer in Patna, Bihar: work experience, projects, skills, education and a one-page PDF to download.';
+const description = 'Resume of Ankit Kumar, software developer in Delhi NCR, India: work experience, projects, skills, education and a one-page PDF to download.';
 const jobs = stops.filter((s) => s.type === 'work').reverse();
 const skills = [
   ['Languages', 'Python, JavaScript, TypeScript, Java, C++, C, SQL'],
@@ -23,7 +23,7 @@ const picks = ['erp-graph-explorer', 'cortexai-agent', 'world-chat', 'multi-face
     <div class="no-print"><Crumbs items={[{ name: 'Resume' }]} /></div>
     <div class="top">
       <div><h1>Ankit Kumar</h1><p class="lede">Software developer: full-stack web, mobile and AI</p>
-        <p class="links"><a href={`mailto:${site.email}`}>{site.email}</a> <a href={site.social.linkedin}>LinkedIn</a> <a href={site.social.github}>GitHub</a> <a href={site.social.leetcode}>LeetCode</a> <span>{site.city}, {site.region}</span></p></div>
+        <p class="links"><a href={`mailto:${site.email}`}>{site.email}</a> <a href={site.social.linkedin}>LinkedIn</a> <a href={site.social.github}>GitHub</a> <a href={site.social.leetcode}>LeetCode</a> <span>{site.city}, {site.country}</span></p></div>
       <p class="row no-print"><a class="btn" href={link('/Ankit-Kumar-Resume.pdf')}>Download PDF</a></p>
     </div>
     <section><h2>Experience</h2><div>{jobs.map((j) => <article><h3>{j.title}, {j.place.replace(', Government of Bihar, Patna', ', Bihar')}</h3><p class="when">{j.when}</p><p>{j.text}</p>{j.points && <ul>{j.points.map((x) => <li>{x}</li>)}</ul>}</article>)}</div></section>
