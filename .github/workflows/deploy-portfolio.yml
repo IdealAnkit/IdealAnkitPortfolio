@@ -47,5 +47,5 @@ jobs:
         continue-on-error: true
         run: |
           sleep 90
-          grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -R . | jq -s '{host: "idealankit.in", key: "cd962e2b49b6321157b39aa004236ab5", urlList: .}' > urls.json
+          grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -R . | jq -s '{host: "idealankit.me", key: "cd962e2b49b6321157b39aa004236ab5", urlList: .}' > urls.json
           curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @urls.json -w '%{http_code}\n'

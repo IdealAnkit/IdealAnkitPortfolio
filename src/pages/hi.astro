@@ -24,12 +24,12 @@ const qa = [
     <h1>अंकित कुमार</h1>
     <p class="role">सॉफ़्टवेयर डेवलपर और AI इंजीनियर, बिहार</p>
     <p class="lede">वेबसाइट, मोबाइल ऐप, API और AI टूल बनाना, उन्हें इंटरनेट पर चालू करना और चालू रखना: यही मेरा काम है।</p>
-    <p class="row"><a class="btn" href={site.whatsapp}>WhatsApp पर बात करें</a><a class="btn line" href={link('/')} hreflang="en-IN">English website</a></p>
+    <p class="row"><a class="btn" href={site.whatsapp}>WhatsApp पर बात करें</a><a class="btn line" href={link('/')} hreflang="en">English website</a></p>
   </div></header>
   <section class="band" aria-labelledby="p"><div class="wrap">
     <h2 id="p">अभी चल रहे प्रोजेक्ट</h2>
-    <ul class="list">{liveProjects.map((p) => <li><h3><a href={link(`/projects/${p.slug}/`)} hreflang="en-IN">{p.title}</a></h3><p>{hi[p.slug]}</p><a class="lamp" href={p.live}>खोलकर देखें</a></li>)}</ul>
-    <p class="all"><a href={link('/projects/')} hreflang="en-IN">सभी {projects.length} प्रोजेक्ट देखें (अंग्रेज़ी में)</a></p>
+    <ul class="list">{liveProjects.map((p) => <li><h3><a href={link(`/projects/${p.slug}/`)} hreflang="en">{p.title}</a></h3><p>{hi[p.slug]}</p><a class="lamp" href={p.live}>खोलकर देखें</a></li>)}</ul>
+    <p class="all"><a href={link('/projects/')} hreflang="en">सभी {projects.length} प्रोजेक्ट देखें (अंग्रेज़ी में)</a></p>
   </div></section>
   <section class="band soft" aria-labelledby="q"><div class="wrap">
     <h2 id="q">सवाल और जवाब</h2>

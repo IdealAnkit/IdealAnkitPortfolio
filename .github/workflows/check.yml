@@ -21,4 +21,4 @@ jobs:
       - run: npm run build
       - run: npm run check
       - name: Pages found for search engines
-        run: grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -R . | jq -s '{host:"idealankit.in", urlList:.}' | jq '.urlList | length'
+        run: grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -R . | jq -s '{host:"idealankit.me", urlList:.}' | jq '.urlList | length'

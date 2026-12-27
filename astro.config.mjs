@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 
 // SITE_BASE is only set for the preview copy (for example "portfolio-preview").
 export default defineConfig({
-  site: 'https://idealankit.in',
+  site: 'https://idealankit.me',
   base: `/${process.env.SITE_BASE ?? ''}`,
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },

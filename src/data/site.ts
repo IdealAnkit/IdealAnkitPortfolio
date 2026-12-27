@@ -1,5 +1,5 @@
 export const site = {
-  url: 'https://idealankit.in',
+  url: 'https://idealankit.me',
   name: 'Ankit Kumar',
   nameHi: 'अंकित कुमार',
   handle: 'IdealAnkit',

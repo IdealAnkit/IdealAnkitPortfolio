@@ -1,10 +1,10 @@
 {
-  "name": "idealankit.in",
+  "name": "idealankit.me",
   "type": "module",
   "version": "2.0.0",
   "private": true,
   "description": "Portfolio of Ankit Kumar (IdealAnkit), software developer and AI engineer from Bihar, India.",
-  "homepage": "https://idealankit.in",
+  "homepage": "https://idealankit.me",
   "engines": {
     "node": ">=22"
   },

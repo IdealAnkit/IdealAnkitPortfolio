@@ -39,7 +39,7 @@ const fonts = faces.join('').replaceAll('~', link('/').replace(/\/$/, ''));
 const bilingual = path === '/' || path === '/hi/';
 ---
 <!doctype html>
-<html lang={lang === 'hi' ? 'hi-IN' : 'en-IN'}>
+<html lang={lang === 'hi' ? 'hi' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -48,8 +48,8 @@ const bilingual = path === '/' || path === '/hi/';
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="robots" content={noindex || isPreview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="author" content={site.name} />
-    {bilingual && <link rel="alternate" hreflang="en-IN" href={abs('/')} />}
-    {bilingual && <link rel="alternate" hreflang="hi-IN" href={abs('/hi/')} />}
+    {bilingual && <link rel="alternate" hreflang="en" href={abs('/')} />}
+    {bilingual && <link rel="alternate" hreflang="hi" href={abs('/hi/')} />}
     {bilingual && <link rel="alternate" hreflang="x-default" href={abs('/')} />}
 
     <meta property="og:type" content={type} />

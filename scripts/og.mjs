@@ -49,7 +49,7 @@ ${dark ? '' : strip(midStrip(), 170, 48, -(i * 230) % 1200)}${strip(nearStrip(),
 ${c.photo ? `<img class="me" src="${me}">` : ''}<div class="g"></div><div class="rail"></div>
 <svg class="train" viewBox="0 0 2224 134">${trainSvg()}</svg>
 <div class="t">${c.hi ? `<div class="hi">${c.hi}</div>` : ''}<h1>${c.title}</h1><p>${c.sub}</p>${c.live ? '<span class="lamp">Live</span>' : ''}</div>
-${c.shot ? `<img class="shot" src="${c.shot}">` : ''}<div class="url">idealankit.in</div>`;
+${c.shot ? `<img class="shot" src="${c.shot}">` : ''}<div class="url">idealankit.me</div>`;
 };
 
 await mkdir('public/og', { recursive: true });

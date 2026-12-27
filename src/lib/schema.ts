@@ -56,9 +56,9 @@ export const website = () => ({
   '@id': WEBSITE,
   url: site.url + '/',
   name: 'Ankit Kumar',
-  alternateName: ['IdealAnkit', 'idealankit.in'],
+  alternateName: ['IdealAnkit', 'idealankit.me'],
   description: `Portfolio of ${site.name}, ${site.role}.`,
-  inLanguage: ['en-IN', 'hi-IN'],
+  inLanguage: ['en', 'hi'],
   publisher: { '@id': PERSON },
 });
 
@@ -157,7 +157,7 @@ export const article = (a: { title: string; description: string; path: string; d
   isPartOf: { '@id': WEBSITE },
   keywords: a.tags.join(', '),
   wordCount: a.words,
-  inLanguage: 'en-IN',
+  inLanguage: 'en',
 });
 
 export const graph = (...nodes: object[]) => ({ '@context': 'https://schema.org', '@graph': nodes.flat() });

@@ -3,7 +3,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const base = process.env.SITE_BASE ? `/${process.env.SITE_BASE}` : '';
-const site = 'https://idealankit.in';
+const site = 'https://idealankit.me';
 const walk = async (d) => (await Promise.all((await readdir(d, { withFileTypes: true })).map((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])))).flat();
 const files = await walk('dist');
 const have = new Set(files.map((f) => '/' + path.relative('dist', f).replaceAll('\\', '/')));

@@ -1,6 +1,6 @@
-# idealankit.in
+# idealankit.me
 
-Source of [idealankit.in](https://idealankit.in), the portfolio of Ankit Kumar (IdealAnkit), software developer and AI engineer from Bihar, India.
+Source of [idealankit.me](https://idealankit.me), the portfolio of Ankit Kumar (IdealAnkit), software developer and AI engineer from Bihar, India.
 
 The site is a train journey: a station signboard you can drive a train past, a departures board of projects, skills as coaches, a route map for the career so far, an enquiry counter that answers questions, and a ticket for a contact form.
 
