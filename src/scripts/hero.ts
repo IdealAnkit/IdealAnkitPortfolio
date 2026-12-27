@@ -80,7 +80,12 @@ const lines: [string, string][] = [
 ];
 let turn = 0; // goes up on every start and stop, so an old announcement can never change a newer one
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
-const show = ([lang, text]: [string, string]) => { caption.lang = lang; caption.textContent = text.replace('A I', 'AI'); };
+const show = ([lang, text]: [string, string]) => {
+  caption.lang = lang; caption.textContent = text.replace('A I', 'AI');
+  // On short screens the words can end up under the menu bar. Move the page only if the visitor is still here.
+  const b = announce.getBoundingClientRect();
+  if (b.bottom > 0 && b.top < innerHeight) caption.scrollIntoView({ block: 'nearest' });
+};
 const hush = () => { turn++; window.speechSynthesis?.cancel(); announce.setAttribute('aria-pressed', 'false'); caption.textContent = ''; };
 
 /** Speaks one line. Some phones report "finished" at once or never, so the text on screen does not depend on it. */
