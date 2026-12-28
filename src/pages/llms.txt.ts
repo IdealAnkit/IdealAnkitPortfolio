@@ -12,7 +12,7 @@ Several people share the name Ankit Kumar. This site is about the software devel
 
 Key facts, checked on ${site.leetcode.checked}:
 
-- Role: Software Developer at ${site.employer}, since June 2026
+- Role: Software Developer at ${site.employer}, intern from June 2026, full-time since November 2026
 - Location: ${site.city}, ${site.country}
 - Education: B.Tech in Computer Science and Engineering, ${site.college}, 2022 to 2026, CGPA ${site.cgpa}
 - Problem solving: ${site.leetcode.total} LeetCode problems solved (${site.leetcode.easy} easy, ${site.leetcode.medium} medium, ${site.leetcode.hard} hard)
