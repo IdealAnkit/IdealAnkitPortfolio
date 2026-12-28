@@ -74,7 +74,7 @@ This site belongs to the Ankit Kumar who uses the name IdealAnkit on GitHub, Lin
 - 2025: Third prize, District Science Fair, Purnea, Bihar. Awarded for an early version of the face recognition attendance system.
 - Dec 2025 to Jan 2026: Technical Intern, Department of Revenue and Land Reforms, Government of Bihar, Patna. Studied how large public portals, servers and land record databases perform, then proposed fixes for speed, data structure and workflows.
 - May 2026: Graduated with a CGPA of 8.79, Purnea College of Engineering. B.Tech in Computer Science and Engineering. Also qualified for the Digital category in TCS NQT 2026.
-- Jun 2026 to now: Software Developer, Pashupatastra Solutions. Joined as an intern in June 2026, full-time since November 2026. Builds web apps, mobile apps, APIs and AI features, and helps run them in production. Web and mobile features in React and React Native, connected to Node.js and FastAPI services. A self-hosted Whisper speech-to-text service with REST and live WebSocket streaming. An API gateway and sign-in service with role-based access for a microservice platform. Deployments on Ubuntu servers with Docker and Nginx.
+- Jun 2026 to now: Software Developer, Pashupatastra Solutions. Builds web apps, mobile apps, APIs and AI features, and helps run them in production. Web and mobile features in React and React Native, connected to Node.js and FastAPI services. A self-hosted Whisper speech-to-text service with REST and live WebSocket streaming. An API gateway and sign-in service with role-based access for a microservice platform. Deployments on Ubuntu servers with Docker and Nginx.
 
 ## Certificates
 
