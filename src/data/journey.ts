@@ -108,7 +108,7 @@ export const stops: Stop[] = [
     type: 'work',
     title: 'Software Developer',
     place: 'Pashupatastra Solutions',
-    text: 'Joined as an intern in June 2026, full-time since November 2026. Builds web apps, mobile apps, APIs and AI features, and helps run them in production.',
+    text: 'Builds web apps, mobile apps, APIs and AI features, and helps run them in production.',
     points: [
       'Web and mobile features in React and React Native, connected to Node.js and FastAPI services.',
       'A self-hosted Whisper speech-to-text service with REST and live WebSocket streaming.',
