@@ -41,7 +41,7 @@ npm run dev
 | Articles | one Markdown file each in `src/content/blog/` |
 | Resume PDF | `resume/Ankit-Kumar-Resume.tex`, then put the PDF in `public/` |
 
-The sitemap, RSS feed, `llms.txt`, `llms-full.txt` and structured data update by themselves from these files.
+The sitemap, RSS feed, `llms.txt`, `llms-full.txt` (both also open without the "s", as `llm.txt` and `llm-full.txt`) and structured data update by themselves from these files.
 
 ## Preview copy
 
