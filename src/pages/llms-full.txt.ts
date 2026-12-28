@@ -5,12 +5,14 @@ import { stops, certs } from '../data/journey';
 import { coaches } from '../data/skills';
 import { services } from '../data/services';
 import { faq } from '../data/faq';
+import { roles } from '../data/roles';
 import { abs } from '../lib/url';
 export const GET = async () => {
   const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
   const out = [
     `# Ankit Kumar (IdealAnkit): full site text\n\n${bio}\n\nSource: ${abs('/')}. Updated ${site.updated}.`,
     `## Questions and answers\n\n${faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}`,
+    `## Roles\n\n${roles.map((r) => `- ${r.name}: ${r.text} See ${abs(r.href)}`).join('\n')}`,
     `## Journey\n\n${stops.map((s) => `- ${s.when}: ${s.title}, ${s.place}. ${s.text}${s.points ? ' ' + s.points.join(' ') : ''}`).join('\n')}`,
     `## Certificates\n\n${certs.map((c) => `- ${c.big ? c.big + ': ' : ''}${c.name}, ${c.issuer}, ${c.date}${c.note ? ` (${c.note.replace(/\.$/, '')})` : ''}${c.url ? `. Check it: ${c.url.startsWith('/') ? abs(c.url) : c.url}` : ''}`).join('\n')}`,
     `## Skills\n\n${coaches.map((c) => `### ${c.title}\n\n${c.skills.map((s) => `- ${s.name}: ${s.note}`).join('\n')}`).join('\n\n')}`,

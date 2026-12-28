@@ -33,9 +33,9 @@ export const site = {
 
 /** One paragraph that says who this is. Reused in meta tags, llms.txt and structured data. */
 export const bio =
-  'Ankit Kumar, known online as IdealAnkit, is a software developer and AI engineer from Bihar, India. ' +
+  'Ankit Kumar, known online as IdealAnkit, is a full-stack software developer and AI engineer from Bihar, India. ' +
   'Ankit works at Pashupatastra Solutions and builds full-stack web and mobile apps with React, React Native, Python, FastAPI and Node.js, ' +
-  'along with AI features such as RAG search, tool-using agents and speech-to-text. ' +
+  'along with GenAI features such as RAG search, tool-using AI agents and speech-to-text. ' +
   'Ankit holds a B.Tech in Computer Science and Engineering (2026, CGPA 8.79) from Purnea College of Engineering.';
 
 export const nav = [

@@ -34,7 +34,7 @@ export const person = () => ({
   knowsLanguage: ['en', 'hi'],
   knowsAbout: [
     'Software development', 'Full-stack web development', 'Artificial intelligence', 'Machine learning', 'Generative AI',
-    'Retrieval-augmented generation', 'AI agents', 'React', 'React Native', 'Python', 'FastAPI', 'Node.js', 'PostgreSQL',
+    'Retrieval-augmented generation', 'AI agents', 'Agentic AI', 'LangGraph', 'React', 'React Native', 'Python', 'FastAPI', 'Node.js', 'PostgreSQL',
     'Computer vision', 'PyTorch', 'Docker', 'Amazon Web Services', 'Ubuntu Linux',
   ],
   hasOccupation: {

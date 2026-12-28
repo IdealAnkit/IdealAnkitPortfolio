@@ -7,8 +7,9 @@ import { site } from '../data/site';
 import Certificates from '../components/Certificates.astro';
 import { link } from '../lib/url';
 import { crumbs, profilePage } from '../lib/schema';
+import { roles } from '../data/roles';
 const title = 'About Ankit Kumar | Software Developer from Bihar, India';
-const description = 'Ankit Kumar (IdealAnkit), software developer and AI engineer from Bihar: B.Tech CSE 2026, 874 LeetCode problems, NPTEL Java top 1%, Oracle, Cisco and IBM certificates.';
+const description = 'Ankit Kumar (IdealAnkit), full-stack developer, GenAI and agentic AI engineer from Bihar. School in Patna, B.Tech CSE 2026, 874 LeetCode problems, certificates.';
 const lc = site.leetcode;
 const levels = [{ n: lc.easy, t: 'easy', c: '#2fae72' }, { n: lc.medium, t: 'medium', c: '#ffc629' }, { n: lc.hard, t: 'hard', c: '#e8432a' }];
 const facts = [
@@ -16,6 +17,7 @@ const facts = [
   ['Known online as', 'IdealAnkit'],
   ['Work', `Software Developer at ${site.employer}, since June 2026`],
   ['Based in', `${site.city}, ${site.country}`],
+  ['From', 'Bihar, India. School in Bihta, Patna, and college in Purnea'],
   ['Degree', `B.Tech in Computer Science and Engineering, ${site.college}, 2022 to 2026`],
   ['CGPA', `${site.cgpa} out of 10`],
   ['Main tools', 'React, React Native, Python, FastAPI, Node.js, PostgreSQL, Docker, AWS'],
@@ -47,6 +49,12 @@ const facts = [
     </div>
   </div></section>
 
+  <section class="band soft" aria-labelledby="roles"><div class="wrap">
+    <h2 id="roles">What I work as</h2>
+    <p class="lede">Companies use different names for this work. These are the ones that fit, each with something you can check.</p>
+    <ul class="roles">{roles.map((r) => <li><h3>{r.name}</h3><p>{r.text}</p><a href={link(r.href)}>{r.cta}</a></li>)}</ul>
+  </div></section>
+
   <section class="lc band on-blue" aria-labelledby="lc"><div class="wrap">
     <h2 id="lc">{lc.total} LeetCode problems solved</h2>
     <p class="lede">Most of them medium or hard. Counted from my <a href={site.social.leetcode}>public profile</a> on {lc.checked}.</p>
@@ -62,12 +70,14 @@ const facts = [
   h1 { font-size: clamp(42px, 5.8vw, 84px); } .row { margin-top: 28px; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); }
   .story p { margin-top: 18px; }
+  .soft { background: var(--soft); } .soft .lede { margin-top: 16px; max-width: 58ch; }
+  .roles { margin-top: 30px; } .roles li { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .6fr); gap: 6px 32px; align-items: baseline; padding: 18px 0 15px; border-top: 2px solid var(--rule); }
   dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0 11px; border-bottom: 1.5px solid var(--rule); line-height: 1.35; }
   dl div:first-child { border-top: 1.5px solid var(--rule); }
   dt { color: var(--muted); } dd { font-weight: 600; }
   .bar { display: flex; margin-top: 34px; border: 5px solid #15130c; border-radius: 10px; overflow: hidden; color: #15130c; }
   .bar li { padding: 22px 16px 14px; display: grid; line-height: 1; } .bar li + li { border-left: 5px solid #15130c; }
   .bar strong { font-size: clamp(30px, 5vw, 66px); font-weight: 800; font-stretch: 88%; } .bar span { font-weight: 700; margin-top: 4px; }
-  @media (max-width: 860px) { .top, .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .top, .two, .roles li { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { dl div { grid-template-columns: 1fr; } .bar li { padding-inline: 10px; } }
 </style>

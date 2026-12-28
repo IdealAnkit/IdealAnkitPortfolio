@@ -6,14 +6,14 @@ import ProjectArt from '../../components/ProjectArt.astro';
 import { projects, liveProjects } from '../../data/projects';
 import { link } from '../../lib/url';
 import { crumbs, projectList } from '../../lib/schema';
-const title = 'Projects by Ankit Kumar | AI, Full-Stack, ML and Mobile Apps';
-const description = `${projects.length} projects by software developer Ankit Kumar, ${liveProjects.length} of them live: a RAG assistant with page citations, an ERP graph explorer, real-time chat, face recognition and more.`;
+const title = 'Ankit Kumar Portfolio | AI, Full-Stack, ML and Mobile Apps';
+const description = `${projects.length} projects by full-stack developer Ankit Kumar, ${liveProjects.length} of them live: a RAG assistant that cites pages, an ERP graph, real-time chat and face recognition.`;
 ---
 <Base title={title} description={description} path="/projects/" image="projects" nodes={[crumbs([{ name: 'Projects', path: '/projects/' }]), projectList(projects)]}>
   <header class="head on-blue"><div class="wrap">
     <Crumbs items={[{ name: 'Projects' }]} />
     <h1>Projects</h1>
-    <p class="lede">{projects.length} things I have built, from a RAG assistant to a chat program in plain C. {liveProjects.length} are live, so you can use them right now.</p>
+    <p class="lede">My portfolio: {projects.length} things I have built, from a RAG assistant to a chat program in plain C. {liveProjects.length} are live, so you can use them right now.</p>
   </div></header>
   <Board level="page" />
   <section class="band" aria-labelledby="open"><div class="wrap">

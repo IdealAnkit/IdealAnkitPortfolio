@@ -15,6 +15,12 @@ export const faq: QA[] = [
     words: 'about yourself introduce introduction name profile bio background person idealankit developer engineer kaun', home: true,
   },
   {
+    q: 'Is Ankit Kumar a full-stack developer or an AI engineer?',
+    a: 'Both. The job title is Software Developer, and the work is full-stack: React and React Native in front, Python, FastAPI and Node.js behind. Ankit also works as a GenAI and agentic AI engineer: RAG assistants, AI agents that use tools, and machine learning projects in computer vision. This portfolio shows 12 projects, 5 of them live.',
+    href: '/about/#roles', cta: 'See each role with a project',
+    words: 'role roles title full stack fullstack software developer engineer ai genai agentic agents ml machine learning backend frontend web react python portfolio type kind',
+  },
+  {
     q: 'What does Ankit Kumar do?',
     a: 'Ankit is a full-stack software developer who also builds AI features. Day-to-day work covers React and React Native screens, Python, FastAPI and Node.js services, databases, and deployment on Ubuntu servers with Docker and Nginx.',
     href: '/about/', cta: 'See the full journey',
@@ -76,9 +82,9 @@ export const faq: QA[] = [
   },
   {
     q: 'Where is Ankit based?',
-    a: 'Delhi NCR, India. Ankit is from Bihar, studied in Purnea, and works with people anywhere online. The time zone is India Standard Time (UTC+5:30).',
+    a: 'Delhi NCR, India. Ankit is from Bihar: school in Bihta, Patna, then college in Purnea. Ankit works with people anywhere online. The time zone is India Standard Time (UTC+5:30).',
     href: '/contact/', cta: 'Get in touch',
-    words: 'where location city live lives based delhi ncr bihar patna purnea purnia india address timezone time zone remote from',
+    words: 'where location city live lives based delhi ncr bihar patna bihta purnea purnia india address timezone time zone remote from',
   },
   {
     q: 'Which languages does Ankit speak?',
