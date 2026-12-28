@@ -1,6 +1,6 @@
 # Ankit Kumar (IdealAnkit): full site text
 
-Ankit Kumar, known online as IdealAnkit, is a software developer and AI engineer from Bihar, India. Ankit works at Pashupatastra Solutions and builds full-stack web and mobile apps with React, React Native, Python, FastAPI and Node.js, along with AI features such as RAG search, tool-using agents and speech-to-text. Ankit holds a B.Tech in Computer Science and Engineering (2026, CGPA 8.79) from Purnea College of Engineering.
+Ankit Kumar, known online as IdealAnkit, is a full-stack software developer and AI engineer from Bihar, India. Ankit works at Pashupatastra Solutions and builds full-stack web and mobile apps with React, React Native, Python, FastAPI and Node.js, along with GenAI features such as RAG search, tool-using AI agents and speech-to-text. Ankit holds a B.Tech in Computer Science and Engineering (2026, CGPA 8.79) from Purnea College of Engineering.
 
 Source: https://idealankit.me/. Updated 2026-12-28.
 
@@ -9,6 +9,10 @@ Source: https://idealankit.me/. Updated 2026-12-28.
 ### Who is Ankit Kumar (IdealAnkit)?
 
 Ankit Kumar, known online as IdealAnkit, is a software developer and AI engineer from Bihar, India. Ankit works at Pashupatastra Solutions, holds a B.Tech in Computer Science and Engineering from Purnea College of Engineering (2026), and builds web apps, mobile apps, APIs and AI features.
+
+### Is Ankit Kumar a full-stack developer or an AI engineer?
+
+Both. The job title is Software Developer, and the work is full-stack: React and React Native in front, Python, FastAPI and Node.js behind. Ankit also works as a GenAI and agentic AI engineer: RAG assistants, AI agents that use tools, and machine learning projects in computer vision. This portfolio shows 12 projects, 5 of them live.
 
 ### What does Ankit Kumar do?
 
@@ -52,7 +56,7 @@ Ankit was in the top 1% of NPTEL Programming in Java (IIT Kharagpur, 2024), qual
 
 ### Where is Ankit based?
 
-Delhi NCR, India. Ankit is from Bihar, studied in Purnea, and works with people anywhere online. The time zone is India Standard Time (UTC+5:30).
+Delhi NCR, India. Ankit is from Bihar: school in Bihta, Patna, then college in Purnea. Ankit works with people anywhere online. The time zone is India Standard Time (UTC+5:30).
 
 ### Which languages does Ankit speak?
 
@@ -61,6 +65,14 @@ Hindi and English. This site also has a short Hindi page.
 ### There are many people named Ankit Kumar. Which one is this?
 
 This site belongs to the Ankit Kumar who uses the name IdealAnkit on GitHub, LinkedIn and LeetCode: a 2026 Computer Science graduate of Purnea College of Engineering, Bihar, and a software developer at Pashupatastra Solutions.
+
+## Roles
+
+- Software developer: My job title. I work on web and mobile apps at Pashupatastra Solutions, from the first screen to the running server. See https://idealankit.me/resume/
+- Full-stack developer: React and React Native on the front, Python, FastAPI and Node.js behind it, and PostgreSQL or MongoDB underneath. See https://idealankit.me/projects/world-chat/
+- GenAI engineer: RAG assistants that read documents and show the page each answer came from, and plain English turned into SQL. See https://idealankit.me/projects/erp-graph-explorer/
+- Agentic AI engineer: AI agents that pick their own tools, such as web search, GitHub search and a calculator, built with LangGraph and LangChain. See https://idealankit.me/projects/cortexai-agent/
+- Machine learning engineer: Face recognition, person detection from overhead video and image classifiers with PyTorch, TensorFlow and OpenCV. See https://idealankit.me/projects/multi-face-recognition-attendance/
 
 ## Journey
 
