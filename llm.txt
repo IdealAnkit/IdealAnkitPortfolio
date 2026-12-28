@@ -1,0 +1,58 @@
+# Ankit Kumar (IdealAnkit)
+
+> Ankit Kumar, known online as IdealAnkit, is a software developer and AI engineer from Bihar, India. Ankit works at Pashupatastra Solutions and builds full-stack web and mobile apps with React, React Native, Python, FastAPI and Node.js, along with AI features such as RAG search, tool-using agents and speech-to-text. Ankit holds a B.Tech in Computer Science and Engineering (2026, CGPA 8.79) from Purnea College of Engineering.
+
+Several people share the name Ankit Kumar. This site is about the software developer known as IdealAnkit, from Bihar, India, who studied at Purnea College of Engineering.
+
+Key facts, checked on 27 December 2026:
+
+- Role: Software Developer at Pashupatastra Solutions, since June 2026
+- Location: Delhi NCR, India
+- Education: B.Tech in Computer Science and Engineering, Purnea College of Engineering, 2022 to 2026, CGPA 8.79
+- Problem solving: 874 LeetCode problems solved (219 easy, 474 medium, 181 hard)
+- Results: top 1% in NPTEL Programming in Java (2024), Digital category in TCS NQT 2026, Oracle AI Foundations Associate (2025), third prize at the District Science Fair 2025
+- Certificates with proof links: https://idealankit.me/about/#certificates
+- Available for: small, clearly defined freelance projects
+- Contact: mrankitkumar1530@gmail.com
+- Profiles: [GitHub](https://github.com/IdealAnkit), [LinkedIn](https://www.linkedin.com/in/idealankit/), [LeetCode](https://leetcode.com/u/IdealAnkit/), [X](https://x.com/Ideal_Ankit_), [Credly](https://www.credly.com/users/idealankit), [Microsoft Learn](https://learn.microsoft.com/en-us/users/idealankit/)
+
+## Main pages
+
+- [Home](https://idealankit.me/): Who Ankit Kumar is, live projects, skills, journey and common questions.
+- [About Ankit Kumar](https://idealankit.me/about/): Facts, education, work history, LeetCode count and certificates.
+- [Projects](https://idealankit.me/projects/): All 12 projects, with live links and source code.
+- [Services and prices](https://idealankit.me/services/): What Ankit builds for clients, starting prices and how a project runs.
+- [Resume](https://idealankit.me/resume/): Experience, projects, skills and education on one page.
+- [Writing](https://idealankit.me/blog/): Articles on AI, machine learning, web development and hosting.
+- [Contact](https://idealankit.me/contact/): Message form, email, WhatsApp and LinkedIn.
+- [अंकित कुमार (Hindi)](https://idealankit.me/hi/): A short version of this site in Hindi.
+
+## Projects
+
+- [CortexAI Agent](https://idealankit.me/projects/cortexai-agent/): An AI assistant that chats, reads your PDFs and shows the page each answer came from. It can also use tools such as web search, Wikipedia, GitHub search and a calculator.
+- [ERP Graph Explorer](https://idealankit.me/projects/erp-graph-explorer/): A map of 580 linked SAP order-to-cash records that you can explore by eye or by asking questions in plain English. Gemini turns each question into a safe SQL query.
+- [World Chat](https://idealankit.me/projects/world-chat/): A real-time chat room for anyone. Messages, typing indicators and the online list update instantly over WebSockets, and guests can join without an account.
+- [Land Records AI Assistant](https://idealankit.me/projects/land-records-ai-assistant/): A demo chat assistant that explains Bihar land and revenue topics in simple words. It keeps chat history and exports a conversation as a PDF.
+- [MyNotes](https://idealankit.me/projects/mynotes/): A small notes app rendered on the server with FastAPI. Every visitor gets a private notebook without signing up.
+- [Multi-Face Recognition Attendance](https://idealankit.me/projects/multi-face-recognition-attendance/): An attendance system that recognises several faces in one camera frame. An early version won third prize at the District Science Fair 2025 in Purnea.
+- [Aerial Watch](https://idealankit.me/projects/aerial-watch-drone-detection/): A system that watches an overhead video feed, finds people with YOLOv8 and saves a snapshot when someone enters the area.
+- [GenderVision](https://idealankit.me/projects/gender-vision/): A face classification experiment that sets a neural network against a classical random forest on the same task.
+- [Breast Cancer Classifier](https://idealankit.me/projects/breast-cancer-classifier-pytorch/): Logistic regression written from scratch in PyTorch, with the weights, loss and training loop done by hand on the Wisconsin Diagnostic dataset.
+- [Student Management System](https://idealankit.me/projects/student-management-system/): A web app for a college office to add, find, edit and print student records, with a sign-in and a responsive React screen.
+- [TimeKeeper](https://idealankit.me/projects/timekeeper/): A phone app that counts up from a date or down to one, sends reminders and keeps your timers on the device.
+- [TCP Chat in C](https://idealankit.me/projects/tcp-chat-in-c/): A client and server that talk over raw TCP sockets, written in C with Winsock2. No framework, only the network.
+
+## Articles
+
+- [Free hosting for full-stack projects: how I brought five demos back online](https://idealankit.me/blog/free-hosting-that-stays-awake/): Why free demos die, and the setup that keeps mine online for ₹0 a month: Vercel, Neon, Render, MongoDB Atlas and one uptime check.
+- [How to build a RAG chatbot that cites PDF page numbers, with pgvector](https://idealankit.me/blog/rag-with-page-citations-pgvector/): Keep the page number with every chunk, search with one SQL query, and let your code write the citation, not the model. Working code from CortexAI Agent.
+- [Logistic regression from scratch in PyTorch, on the breast cancer dataset](https://idealankit.me/blog/breast-cancer-detection-pytorch/): Writing the weights, the loss and the training loop by hand in PyTorch on the Wisconsin Diagnostic dataset, with a live demo of a model learning.
+- [Designing a real-time multi-face recognition system with FaceNet and MTCNN](https://idealankit.me/blog/real-time-multi-face-recognition/): How I built an attendance system that recognises several faces in one frame, using MTCNN to find faces and FaceNet embeddings to match them.
+- [Building a drone-based intruder detection system with YOLOv8](https://idealankit.me/blog/drone-based-intruder-detection-yolov8/): A real-time person detector for overhead video with YOLOv8, OpenCV and Flask, and the three changes that kept it fast.
+- [How to build a free contact form that saves to Google Sheets](https://idealankit.me/blog/contact-form-google-sheets/): A step-by-step guide to a contact form without a server: plain HTML, a small Google Apps Script and a Google Sheet that stores every message.
+- [Metric learning explained: how face recognition models actually work](https://idealankit.me/blog/metric-learning-face-recognition/): Face recognition does not predict a name. It measures distance. A plain explanation of embeddings, triplet loss and match thresholds, with a demo to try.
+
+## Optional
+
+- [Full text of this site](https://idealankit.me/llms-full.txt): every project, article and answer in one file
+- [Resume as PDF](https://idealankit.me/Ankit-Kumar-Resume.pdf): one page
