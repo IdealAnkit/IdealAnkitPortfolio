@@ -315,14 +315,59 @@ Why: Not every app needs a large front-end framework. This one shows how little 
 
 How it works:
 
-1. Visit: The first visit sets a secure random cookie that identifies the notebook.
-2. Write: Notes are checked on the server and saved in Postgres.
-3. Render: Jinja2 builds the page on the server, so it also works on slow phones.
+1. Visit: The first visit sets a random ID in a cookie. That ID is your notebook.
+2. Write: The server checks the title and the text before anything is saved.
+3. Save: The note goes into Postgres together with your ID.
+4. Render: Jinja2 builds the finished page on the server, so there is very little for a slow phone to do.
+
+#### Private without an account
+
+The cookie lasts one year. Scripts on the page cannot read it (`HttpOnly`), a form on another website cannot use it (`SameSite=Lax`), and on the live site it travels only over HTTPS.
+
+Every query on the notes of a visitor includes the visitor ID. Deleting needs both IDs, the one of the note and yours, so knowing the ID of a note that belongs to someone else is not enough.
+
+There is a price for having no password. If you clear your cookies or change your browser, the app cannot find your notes again. The page also asks you not to keep private details in it.
+
+```python
+connection.execute(
+    "DELETE FROM notes WHERE id = %s AND visitor_id = %s", (note_id, visitor_id)
+)
+```
+
+#### Limits that hold when two people click at once
+
+A public demo without sign-up needs limits: 50 notes for each visitor, and 500 new notes a day for everybody together.
+
+Counting first and saving second leaves a gap. Two requests in the same moment could both count 49 notes and both save one. So the app takes an advisory lock in Postgres before it counts. The lock ends with the transaction, and the requests take their turn one by one.
+
+```python
+connection.execute("SELECT pg_advisory_xact_lock(727003)")
+counts = connection.execute(
+    """SELECT (SELECT count(*) FROM notes WHERE visitor_id = %s) AS mine,
+              (SELECT count(*) FROM notes WHERE created_at > now() - interval '1 day') AS today""",
+    (visitor_id,),
+).fetchone()
+```
+
+#### A database that falls asleep
+
+The data is on the free plan of Neon, which pauses when nobody uses it. Connections from before the pause are dead afterwards. That is why the pool tests a connection before using it, opens only when the first request arrives, and may shrink to zero.
+
+If the database still does not answer, you get a short message and your text stays in the form. A note that is empty or too long gets the same treatment. After a successful save the app redirects, so refreshing the page does not save the note twice.
+
+#### Run it yourself
+
+Put the address of a Postgres database into a file called `.env` as `DATABASE_URL`. The table is created on the first visit, at `http://localhost:8000`.
+
+```powershell
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
 
 Notes:
 
 - Moved, not patched: The original database had disappeared, so the app was rewritten for Postgres and moved to serverless hosting.
-- Private by default: One visitor can never open another visitor's notes.
+- Easy to watch: The address /health asks the database a tiny question, so a monitor can tell whether the whole app works.
 
 ### Multi-Face Recognition Attendance
 
@@ -375,24 +420,63 @@ Notes:
 
 ### GenderVision
 
-A face classification experiment that sets a neural network against a classical random forest on the same task.
+A face classification experiment with two models, a neural network and a classical random forest. You choose which one looks at the picture.
 
 - Page: https://idealankit.me/projects/gender-vision/
 - Source code: https://github.com/IdealAnkit/Gender-Vision
 - Built with: Python, TensorFlow, scikit-learn, OpenCV
 
-Why: Deep learning is not always the right first choice. This project trains both kinds of model on the same faces and compares their mistakes.
+Why: Deep learning is not always the right first choice. This project puts a neural network and a much simpler model behind the same camera, so you can try both on the same faces.
 
 How it works:
 
 1. Find: OpenCV finds faces from a webcam, one image or a folder of images.
-2. Classify: A TensorFlow CNN predicts first. A random forest is the fallback.
-3. Compare: Confusion matrices and training curves show where each model fails.
+2. Classify: You pick the neural network or the random forest. If the network cannot be loaded, the random forest takes over.
+3. Show: Each face gets a box, a label and the confidence of the model. Press S to save a picture.
+4. Train: A separate script trains the network and draws a confusion matrix and the training curves.
+
+#### Two ways to look at a face
+
+The random forest never sees the picture. It gets 15 numbers calculated from it: how bright the face is, how many edges it has, how much the top, middle and bottom thirds vary, how alike the left and right halves are, and so on.
+
+The neural network gets the picture itself, 100 by 100 pixels in colour. Four convolution layers look for patterns, and dropout after each of them makes it harder to learn the training photos by heart.
+
+#### How the network is trained
+
+The script reads a dataset from Kaggle that is already split into training and validation folders. It trains for at most 10 rounds. If the validation accuracy does not improve for three rounds, training stops and the best weights come back. When the loss stops falling, the learning rate becomes five times smaller.
+
+```python
+early_stop = EarlyStopping(
+    monitor='val_accuracy',
+    patience=3,
+    restore_best_weights=True,
+    verbose=1
+)
+```
+
+#### A bug hiding in the colours
+
+OpenCV stores colours in the order blue, green, red. The training script keeps that order. The detector changes it to red, green, blue before it asks the network. So the network learns with one order and works with another.
+
+Nothing crashes, which makes this mistake easy to miss, but it can quietly make the answers worse. The cure is to prepare the pictures in one shared function that both scripts use.
+
+#### What it does not prove
+
+The same validation photos decide when training stops and also give the final score, so that score is too kind. A fair test needs photos the model has never met. The repository has no training code for the random forest either, so this is not a fair race between the two. That is why this page shows no accuracy number.
+
+#### Run it yourself
+
+TensorFlow is not in the requirements file. Without it the program still works and uses the random forest. For the neural network, add `pip install tensorflow`.
+
+```powershell
+pip install -r requirements.txt
+python face_detector_clean.py
+```
 
 Notes:
 
-- Two models, one test: Running both on the same images makes the trade-off visible.
 - A learning project: Labels guessed from a face can be wrong and unfair, so this is not meant for decisions about real people.
+- Nothing leaves the computer: Pictures are read, classified and saved on the same machine. No online service is called.
 
 ### Breast Cancer Classifier
 
@@ -430,13 +514,58 @@ Why: Many small colleges still keep student records in registers and loose sprea
 
 How it works:
 
-1. Screen: A responsive React interface with light and dark themes.
-2. API: PHP REST endpoints create, read, update and delete records.
-3. Store: A normalised MySQL schema keeps the data consistent.
+1. Sign in: PHP compares the password with a stored hash and starts a session.
+2. Screen: A responsive React dashboard with a light theme and a dark neon one.
+3. API: Small PHP files create, read, update and delete records and answer in JSON.
+4. Store: MySQL keeps admins, students and marks in three tables.
+
+#### What the office can do
+
+Add a student with name, email, roll number, course and class. Search by any of these five fields, alone or together. Enter marks subject by subject and open them as a report card. Print the student list or a single report card.
+
+#### Searching while you type
+
+The dashboard loads all students once and filters them in the browser. The list changes with every letter, without another trip to the server.
+
+That suits a small college. With many thousands of records, the search should move into MySQL and return one page at a time.
+
+#### Printing from a phone
+
+On a computer, the app opens a clean page in a new window and prints it. On a phone it puts the same page into a hidden frame and prints that, so no pop-up is needed. If that fails too, it shows the page on the screen with a close button.
+
+#### Marks that never lose their student
+
+Every mark belongs to a student. If a student is deleted, MySQL deletes the marks as well, so no numbers are left without an owner.
+
+Queries that contain something typed by a user are prepared statements. Text from a form is treated as a value and can never become part of the SQL command.
+
+```sql
+CREATE TABLE IF NOT EXISTS marks (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT,
+  subject VARCHAR(100),
+  marks INT,
+  FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+```
+
+#### What has to change before real use
+
+The sign-in protects the screen, but the student endpoints do not check the session themselves yet. On a single computer that is fine for learning. Online it would not be, so this comes first. Next would be pages for long lists and proper error codes.
+
+#### Run it yourself
+
+You need XAMPP and Node.js. Copy the `backend` folder to `C:/xampp/htdocs/StudentManagementSystem/backend` and import `SQL_SCHEMA.sql` in phpMyAdmin. The README explains how to create the first admin. Then start the screen from the `frontend` folder.
+
+```powershell
+npm install
+npm run dev
+```
 
 Notes:
 
 - Runs on simple hosting: PHP and MySQL work on the low-cost hosting that small institutions already have.
+- Easy to read: There is no PHP framework. Each file does one job, such as add.php, marks.php or login.php.
 
 ### TimeKeeper
 
@@ -471,12 +600,68 @@ Why: Web frameworks hide how computers really talk. This project goes one level 
 
 How it works:
 
-1. Listen: The server binds to an address and port and waits for a client.
-2. Connect: TCP sets up a reliable connection between both sides.
-3. Talk: Messages go both ways until one side closes the connection cleanly.
+1. Listen: The server opens a socket, binds it to port 8080 and waits for a client.
+2. Connect: The client connects to this computer, or to the address and port you type after its name.
+3. Talk: The client writes first. After that, both sides take turns.
+4. Close: Typing exit on either side ends the chat, and both programs free their sockets.
+
+#### The calls behind one chat
+
+A web framework hides a handful of system calls. Here they are in the open. The server runs `WSAStartup`, `socket`, `bind`, `listen` and `accept`, then reads with `recv` and answers with `send`. The client is shorter: `WSAStartup`, `socket` and `connect`, then the same `send` and `recv`.
+
+Each of these can fail, so each one is checked. The program prints which call failed and the Windows error number, closes what it had opened and stops. If you start the client while no server is running, you see this. Error 10061 means that nobody is listening at that address.
+
+```text
+connect() failed: 10061
+```
+
+#### Why both sides take turns
+
+Reading from the keyboard stops the program until you press Enter. Reading from the network stops it until something arrives. One thread can wait for only one of them, so the client sends a line and then waits for the answer, while the server does the opposite.
+
+That keeps the code short and easy to follow. The price is that nobody can send two messages in a row. Two threads, one for the keyboard and one for the network, would solve it.
+
+#### TCP sends bytes, not messages
+
+`recv` returns whatever has arrived so far, up to the 511 bytes that fit. The last byte of the buffer is kept for the zero that ends every string in C. A result of 0 means that the other side has closed the connection.
+
+TCP does not know where a message ends. With short lines typed by hand, one `send` normally arrives as one `recv`. A bigger program cannot count on that. It would send the length first and keep reading until the whole message is there.
+
+```c
+ret = recv(client, msg, (int)sizeof(msg) - 1, 0);
+if (ret == SOCKET_ERROR)
+{
+  fprintf(stderr, "recv() failed: %d\n", WSAGetLastError());
+  break;
+}
+else if (ret == 0)
+{
+  printf("Client disconnected\n");
+  break;
+}
+msg[ret] = '\0';
+```
+
+#### What breaks it
+
+An empty line does. If you press Enter without typing anything, the client sends 0 bytes, so nothing leaves the computer. Then it waits for an answer, while the server is still waiting for a message. Both are stuck. Skipping empty lines before `send` would fix it.
+
+The other limits are simpler: one client at a time, IPv4 only, Windows only, and no encryption, so it belongs on your own network and not on the internet.
+
+#### Run it yourself
+
+You need Windows and GCC from MinGW. Build both programs, start the server, then start the client in a second window. To reach another computer, add its address and port: `.\chat_client.exe 192.168.1.100 8080`.
+
+```powershell
+gcc -o chat_server.exe chat_server.c -lws2_32
+gcc -o chat_client.exe chat_client.c -lws2_32
+.\chat_server.exe
+.\chat_client.exe
+```
 
 Notes:
 
+- Two small files: About 100 lines each for the server and the client. The only library is Winsock2, which comes with Windows.
 - Why it matters: Knowing sockets makes WebSockets, proxies and timeouts much easier to debug.
 
 ## Articles

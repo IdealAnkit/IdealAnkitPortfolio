@@ -36,7 +36,7 @@ Key facts, checked on 27 December 2026:
 - [MyNotes](https://idealankit.me/projects/mynotes/): A small notes app rendered on the server with FastAPI. Every visitor gets a private notebook without signing up.
 - [Multi-Face Recognition Attendance](https://idealankit.me/projects/multi-face-recognition-attendance/): An attendance system that recognises several faces in one camera frame. An early version won third prize at the District Science Fair 2025 in Purnea.
 - [Aerial Watch](https://idealankit.me/projects/aerial-watch-drone-detection/): A system that watches an overhead video feed, finds people with YOLOv8 and saves a snapshot when someone enters the area.
-- [GenderVision](https://idealankit.me/projects/gender-vision/): A face classification experiment that sets a neural network against a classical random forest on the same task.
+- [GenderVision](https://idealankit.me/projects/gender-vision/): A face classification experiment with two models, a neural network and a classical random forest. You choose which one looks at the picture.
 - [Breast Cancer Classifier](https://idealankit.me/projects/breast-cancer-classifier-pytorch/): Logistic regression written from scratch in PyTorch, with the weights, loss and training loop done by hand on the Wisconsin Diagnostic dataset.
 - [Student Management System](https://idealankit.me/projects/student-management-system/): A web app for a college office to add, find, edit and print student records, with a sign-in and a responsive React screen.
 - [TimeKeeper](https://idealankit.me/projects/timekeeper/): A phone app that counts up from a date or down to one, sends reminders and keeps your timers on the device.
