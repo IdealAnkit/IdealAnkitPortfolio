@@ -103,6 +103,7 @@ export const projectSchema = (p: Project) => {
     author: { '@id': PERSON },
     creator: { '@id': PERSON },
     dateCreated: String(p.year),
+    ...(p.updated ? { dateModified: stamp(p.updated) } : {}),
     keywords: p.keywords.join(', '),
     image: abs(`/og/${p.slug}.png`),
     mainEntityOfPage: abs(path),

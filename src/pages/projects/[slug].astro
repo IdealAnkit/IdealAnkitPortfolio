@@ -1,4 +1,5 @@
 ---
+import { Code } from 'astro:components';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
@@ -15,6 +16,8 @@ const path = `/projects/${p.slug}/`;
 const label = kinds.find((k) => k.id === p.kinds[0])!.label;
 const title = `${p.title}: ${p.board} project | Ankit Kumar`;
 const description = p.summary.length > 158 ? p.summary.slice(0, p.summary.lastIndexOf(' ', 155)).replace(/[,.]$/, '') + '…' : p.summary;
+// Plain text with `code` words, made safe for HTML.
+const rich = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
 const post = p.post ? (await getCollection('blog')).find((b) => b.id === p.post) : undefined;
 ---
 <Base title={title} description={description} path={path} image={p.slug} nodes={[crumbs([{ name: 'Projects', path: '/projects/' }, { name: p.title, path }]), ...projectSchema(p)]}>
@@ -52,6 +55,13 @@ const post = p.post ? (await getCollection('blog')).find((b) => b.id === p.post)
         </section>
         {p.slug === 'multi-face-recognition-attendance' && <ThresholdLab />}
         {p.slug === 'breast-cancer-classifier-pytorch' && <LearnLab />}
+        {p.parts?.map((x) => (
+          <section class="part">
+            <h2>{x.title}</h2>
+            {x.text.map((line) => <p set:html={rich(line)} />)}
+            {x.code && <Code code={x.code} lang={x.lang ?? 'text'} themes={{ light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }} />}
+          </section>
+        ))}
         <section>
           <h2>Worth noticing</h2>
           <ul class="notes">{p.notes.map((n) => <li><h3>{n.title}</h3><p>{n.text}</p></li>)}</ul>
@@ -79,6 +89,14 @@ const post = p.post ? (await getCollection('blog')).find((b) => b.id === p.post)
   .text h2 { font-size: clamp(32px, 3.8vw, 52px); }
   .text .lede { margin-top: 16px; }
   .caution { border: 3px solid var(--red); border-radius: 8px; padding: 14px 18px 10px; font-weight: 600; max-width: none; }
+  /* Longer sections */
+  .text .part h2 { font-size: clamp(27px, 2.9vw, 38px); }
+  .part p { margin-top: 14px; max-width: 68ch; }
+  .part :global(p code) { font-size: .88em; padding: .1em .36em; background: var(--soft); border-radius: 4px; overflow-wrap: anywhere; }
+  .part :global(pre) { margin-top: 20px; padding: 20px 22px; border: 3px solid #15130c; border-radius: 10px; overflow-x: auto; font-size: 15.5px; line-height: 1.6; background: #faf8f1 !important; }
+  .part :global(pre code) { font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace; }
+  :global([data-theme='dark']) .part :global(pre) { background: #070b1c !important; border-color: #ffffff33; color: var(--shiki-dark) !important; }
+  :global([data-theme='dark']) .part :global(pre span) { color: var(--shiki-dark) !important; }
   /* Steps as stations on a line */
   .stations { margin-top: 26px; position: relative; }
   .stations li { position: relative; padding: 0 0 30px 58px; }

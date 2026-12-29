@@ -55,7 +55,7 @@ for (const [name, html] of Object.entries(read)) {
   }
 }
 if (!base) for (const m of (await readFile('dist/sitemap.xml', 'utf8')).matchAll(/<(?:image:)?loc>([^<]+)/g)) resolve(m[1], 'sitemap.xml');
-for (const m of (await readFile('dist/llms.txt', 'utf8')).matchAll(/\]\((https:\/\/idealankit\.in[^)]*)/g)) resolve(m[1], 'llms.txt');
+for (const m of (await readFile('dist/llms.txt', 'utf8')).matchAll(/\]\((https:\/\/idealankit\.me[^)]*)/g)) resolve(m[1], 'llms.txt');
 const size = (await Promise.all(files.map((f) => stat(f)))).reduce((s, x) => s + x.size, 0);
 console.log(`${pages.length} pages, ${files.length} files, ${(size / 1048576).toFixed(1)} MB`);
 if (bad.length) { console.log([...new Set(bad)].join('\n')); process.exit(1); }

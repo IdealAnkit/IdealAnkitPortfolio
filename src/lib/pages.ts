@@ -17,7 +17,7 @@ export const allPages = async (): Promise<Page[]> => {
     { path: '/blog/', title: 'Writing', text: 'Articles on AI, machine learning, web development and hosting.', modified: iso(posts[0].data.updated ?? posts[0].data.date), image: '/og/blog.png', group: 'main' },
     { path: '/contact/', title: 'Contact', text: 'Message form, email, WhatsApp and LinkedIn.', modified: site.updated, image: '/og/contact.png', group: 'main' },
     { path: '/hi/', title: 'अंकित कुमार (Hindi)', text: 'A short version of this site in Hindi.', modified: site.updated, image: '/og/hi.png', group: 'main' },
-    ...projects.map((p) => ({ path: `/projects/${p.slug}/`, title: p.title, text: p.summary, modified: site.updated, image: `/og/${p.slug}.png`, group: 'project' as const })),
+    ...projects.map((p) => ({ path: `/projects/${p.slug}/`, title: p.title, text: p.summary, modified: p.updated ?? site.updated, image: `/og/${p.slug}.png`, group: 'project' as const })),
     ...posts.map((p) => ({ path: `/blog/${p.id}/`, title: p.data.title, text: p.data.description, modified: iso(p.data.updated ?? p.data.date), image: `/og/${p.id}.png`, group: 'post' as const })),
   ];
 };

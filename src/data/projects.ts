@@ -17,6 +17,9 @@ export interface Project {
   problem: string;
   how: { step: string; text: string }[];
   notes: { title: string; text: string }[];
+  /** Longer sections after "How it works". Words in `backticks` become code. */
+  parts?: { title: string; text: string[]; code?: string; lang?: 'c' | 'python' | 'sql' | 'powershell' | 'text' }[];
+  updated?: string; // date of the last real change to this page, for the sitemap
   keywords: string[];
   caution?: string;
   post?: string; // related blog slug
@@ -167,14 +170,55 @@ export const projects: Project[] = [
     problem:
       'Not every app needs a large front-end framework. This one shows how little is needed for a fast, private, working product.',
     how: [
-      { step: 'Visit', text: 'The first visit sets a secure random cookie that identifies the notebook.' },
-      { step: 'Write', text: 'Notes are checked on the server and saved in Postgres.' },
-      { step: 'Render', text: 'Jinja2 builds the page on the server, so it also works on slow phones.' },
+      { step: 'Visit', text: 'The first visit sets a random ID in a cookie. That ID is your notebook.' },
+      { step: 'Write', text: 'The server checks the title and the text before anything is saved.' },
+      { step: 'Save', text: 'The note goes into Postgres together with your ID.' },
+      { step: 'Render', text: 'Jinja2 builds the finished page on the server, so there is very little for a slow phone to do.' },
+    ],
+    parts: [
+      {
+        title: 'Private without an account',
+        text: [
+          'The cookie lasts one year. Scripts on the page cannot read it (`HttpOnly`), a form on another website cannot use it (`SameSite=Lax`), and on the live site it travels only over HTTPS.',
+          'Every query on the notes of a visitor includes the visitor ID. Deleting needs both IDs, the one of the note and yours, so knowing the ID of a note that belongs to someone else is not enough.',
+          'There is a price for having no password. If you clear your cookies or change your browser, the app cannot find your notes again. The page also asks you not to keep private details in it.',
+        ],
+        code: `connection.execute(
+    "DELETE FROM notes WHERE id = %s AND visitor_id = %s", (note_id, visitor_id)
+)`, lang: 'python',
+      },
+      {
+        title: 'Limits that hold when two people click at once',
+        text: [
+          'A public demo without sign-up needs limits: 50 notes for each visitor, and 500 new notes a day for everybody together.',
+          'Counting first and saving second leaves a gap. Two requests in the same moment could both count 49 notes and both save one. So the app takes an advisory lock in Postgres before it counts. The lock ends with the transaction, and the requests take their turn one by one.',
+        ],
+        code: `connection.execute("SELECT pg_advisory_xact_lock(727003)")
+counts = connection.execute(
+    """SELECT (SELECT count(*) FROM notes WHERE visitor_id = %s) AS mine,
+              (SELECT count(*) FROM notes WHERE created_at > now() - interval '1 day') AS today""",
+    (visitor_id,),
+).fetchone()`, lang: 'python',
+      },
+      {
+        title: 'A database that falls asleep',
+        text: [
+          'The data is on the free plan of Neon, which pauses when nobody uses it. Connections from before the pause are dead afterwards. That is why the pool tests a connection before using it, opens only when the first request arrives, and may shrink to zero.',
+          'If the database still does not answer, you get a short message and your text stays in the form. A note that is empty or too long gets the same treatment. After a successful save the app redirects, so refreshing the page does not save the note twice.',
+        ],
+      },
+      {
+        title: 'Run it yourself',
+        text: ['Put the address of a Postgres database into a file called `.env` as `DATABASE_URL`. The table is created on the first visit, at `http://localhost:8000`.'],
+        code: `pip install -r requirements.txt
+uvicorn main:app --reload`, lang: 'powershell',
+      },
     ],
     notes: [
       { title: 'Moved, not patched', text: 'The original database had disappeared, so the app was rewritten for Postgres and moved to serverless hosting.' },
-      { title: 'Private by default', text: 'One visitor can never open another visitor\'s notes.' },
+      { title: 'Easy to watch', text: 'The address /health asks the database a tiny question, so a monitor can tell whether the whole app works.' },
     ],
+    updated: '2026-12-30',
     keywords: ['FastAPI CRUD', 'Jinja2', 'serverless Python', 'Neon Postgres'],
     post: 'free-hosting-that-stays-awake',
   },
@@ -249,18 +293,60 @@ export const projects: Project[] = [
     repo: 'https://github.com/IdealAnkit/Gender-Vision',
     art: 'split',
     summary:
-      'A face classification experiment that sets a neural network against a classical random forest on the same task.',
+      'A face classification experiment with two models, a neural network and a classical random forest. You choose which one looks at the picture.',
     problem:
-      'Deep learning is not always the right first choice. This project trains both kinds of model on the same faces and compares their mistakes.',
+      'Deep learning is not always the right first choice. This project puts a neural network and a much simpler model behind the same camera, so you can try both on the same faces.',
     how: [
       { step: 'Find', text: 'OpenCV finds faces from a webcam, one image or a folder of images.' },
-      { step: 'Classify', text: 'A TensorFlow CNN predicts first. A random forest is the fallback.' },
-      { step: 'Compare', text: 'Confusion matrices and training curves show where each model fails.' },
+      { step: 'Classify', text: 'You pick the neural network or the random forest. If the network cannot be loaded, the random forest takes over.' },
+      { step: 'Show', text: 'Each face gets a box, a label and the confidence of the model. Press S to save a picture.' },
+      { step: 'Train', text: 'A separate script trains the network and draws a confusion matrix and the training curves.' },
+    ],
+    parts: [
+      {
+        title: 'Two ways to look at a face',
+        text: [
+          'The random forest never sees the picture. It gets 15 numbers calculated from it: how bright the face is, how many edges it has, how much the top, middle and bottom thirds vary, how alike the left and right halves are, and so on.',
+          'The neural network gets the picture itself, 100 by 100 pixels in colour. Four convolution layers look for patterns, and dropout after each of them makes it harder to learn the training photos by heart.',
+        ],
+      },
+      {
+        title: 'How the network is trained',
+        text: [
+          'The script reads a dataset from Kaggle that is already split into training and validation folders. It trains for at most 10 rounds. If the validation accuracy does not improve for three rounds, training stops and the best weights come back. When the loss stops falling, the learning rate becomes five times smaller.',
+        ],
+        code: `early_stop = EarlyStopping(
+    monitor='val_accuracy',
+    patience=3,
+    restore_best_weights=True,
+    verbose=1
+)`, lang: 'python',
+      },
+      {
+        title: 'A bug hiding in the colours',
+        text: [
+          'OpenCV stores colours in the order blue, green, red. The training script keeps that order. The detector changes it to red, green, blue before it asks the network. So the network learns with one order and works with another.',
+          'Nothing crashes, which makes this mistake easy to miss, but it can quietly make the answers worse. The cure is to prepare the pictures in one shared function that both scripts use.',
+        ],
+      },
+      {
+        title: 'What it does not prove',
+        text: [
+          'The same validation photos decide when training stops and also give the final score, so that score is too kind. A fair test needs photos the model has never met. The repository has no training code for the random forest either, so this is not a fair race between the two. That is why this page shows no accuracy number.',
+        ],
+      },
+      {
+        title: 'Run it yourself',
+        text: ['TensorFlow is not in the requirements file. Without it the program still works and uses the random forest. For the neural network, add `pip install tensorflow`.'],
+        code: `pip install -r requirements.txt
+python face_detector_clean.py`, lang: 'powershell',
+      },
     ],
     notes: [
-      { title: 'Two models, one test', text: 'Running both on the same images makes the trade-off visible.' },
       { title: 'A learning project', text: 'Labels guessed from a face can be wrong and unfair, so this is not meant for decisions about real people.' },
+      { title: 'Nothing leaves the computer', text: 'Pictures are read, classified and saved on the same machine. No online service is called.' },
     ],
+    updated: '2026-12-30',
     keywords: ['CNN vs random forest', 'TensorFlow image classification', 'OpenCV face detection'],
   },
   {
@@ -307,13 +393,63 @@ export const projects: Project[] = [
     problem:
       'Many small colleges still keep student records in registers and loose spreadsheets. This puts them in one searchable place.',
     how: [
-      { step: 'Screen', text: 'A responsive React interface with light and dark themes.' },
-      { step: 'API', text: 'PHP REST endpoints create, read, update and delete records.' },
-      { step: 'Store', text: 'A normalised MySQL schema keeps the data consistent.' },
+      { step: 'Sign in', text: 'PHP compares the password with a stored hash and starts a session.' },
+      { step: 'Screen', text: 'A responsive React dashboard with a light theme and a dark neon one.' },
+      { step: 'API', text: 'Small PHP files create, read, update and delete records and answer in JSON.' },
+      { step: 'Store', text: 'MySQL keeps admins, students and marks in three tables.' },
+    ],
+    parts: [
+      {
+        title: 'What the office can do',
+        text: [
+          'Add a student with name, email, roll number, course and class. Search by any of these five fields, alone or together. Enter marks subject by subject and open them as a report card. Print the student list or a single report card.',
+        ],
+      },
+      {
+        title: 'Searching while you type',
+        text: [
+          'The dashboard loads all students once and filters them in the browser. The list changes with every letter, without another trip to the server.',
+          'That suits a small college. With many thousands of records, the search should move into MySQL and return one page at a time.',
+        ],
+      },
+      {
+        title: 'Printing from a phone',
+        text: [
+          'On a computer, the app opens a clean page in a new window and prints it. On a phone it puts the same page into a hidden frame and prints that, so no pop-up is needed. If that fails too, it shows the page on the screen with a close button.',
+        ],
+      },
+      {
+        title: 'Marks that never lose their student',
+        text: [
+          'Every mark belongs to a student. If a student is deleted, MySQL deletes the marks as well, so no numbers are left without an owner.',
+          'Queries that contain something typed by a user are prepared statements. Text from a form is treated as a value and can never become part of the SQL command.',
+        ],
+        code: `CREATE TABLE IF NOT EXISTS marks (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT,
+  subject VARCHAR(100),
+  marks INT,
+  FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);`, lang: 'sql',
+      },
+      {
+        title: 'What has to change before real use',
+        text: [
+          'The sign-in protects the screen, but the student endpoints do not check the session themselves yet. On a single computer that is fine for learning. Online it would not be, so this comes first. Next would be pages for long lists and proper error codes.',
+        ],
+      },
+      {
+        title: 'Run it yourself',
+        text: ['You need XAMPP and Node.js. Copy the `backend` folder to `C:/xampp/htdocs/StudentManagementSystem/backend` and import `SQL_SCHEMA.sql` in phpMyAdmin. The README explains how to create the first admin. Then start the screen from the `frontend` folder.'],
+        code: `npm install
+npm run dev`, lang: 'powershell',
+      },
     ],
     notes: [
       { title: 'Runs on simple hosting', text: 'PHP and MySQL work on the low-cost hosting that small institutions already have.' },
+      { title: 'Easy to read', text: 'There is no PHP framework. Each file does one job, such as add.php, marks.php or login.php.' },
     ],
+    updated: '2026-12-30',
     keywords: ['student management system React PHP MySQL', 'CRUD REST API'],
   },
   {
@@ -357,13 +493,67 @@ export const projects: Project[] = [
     problem:
       'Web frameworks hide how computers really talk. This project goes one level down, to the socket.',
     how: [
-      { step: 'Listen', text: 'The server binds to an address and port and waits for a client.' },
-      { step: 'Connect', text: 'TCP sets up a reliable connection between both sides.' },
-      { step: 'Talk', text: 'Messages go both ways until one side closes the connection cleanly.' },
+      { step: 'Listen', text: 'The server opens a socket, binds it to port 8080 and waits for a client.' },
+      { step: 'Connect', text: 'The client connects to this computer, or to the address and port you type after its name.' },
+      { step: 'Talk', text: 'The client writes first. After that, both sides take turns.' },
+      { step: 'Close', text: 'Typing exit on either side ends the chat, and both programs free their sockets.' },
+    ],
+    parts: [
+      {
+        title: 'The calls behind one chat',
+        text: [
+          'A web framework hides a handful of system calls. Here they are in the open. The server runs `WSAStartup`, `socket`, `bind`, `listen` and `accept`, then reads with `recv` and answers with `send`. The client is shorter: `WSAStartup`, `socket` and `connect`, then the same `send` and `recv`.',
+          'Each of these can fail, so each one is checked. The program prints which call failed and the Windows error number, closes what it had opened and stops. If you start the client while no server is running, you see this. Error 10061 means that nobody is listening at that address.',
+        ],
+        code: 'connect() failed: 10061', lang: 'text',
+      },
+      {
+        title: 'Why both sides take turns',
+        text: [
+          'Reading from the keyboard stops the program until you press Enter. Reading from the network stops it until something arrives. One thread can wait for only one of them, so the client sends a line and then waits for the answer, while the server does the opposite.',
+          'That keeps the code short and easy to follow. The price is that nobody can send two messages in a row. Two threads, one for the keyboard and one for the network, would solve it.',
+        ],
+      },
+      {
+        title: 'TCP sends bytes, not messages',
+        text: [
+          '`recv` returns whatever has arrived so far, up to the 511 bytes that fit. The last byte of the buffer is kept for the zero that ends every string in C. A result of 0 means that the other side has closed the connection.',
+          'TCP does not know where a message ends. With short lines typed by hand, one `send` normally arrives as one `recv`. A bigger program cannot count on that. It would send the length first and keep reading until the whole message is there.',
+        ],
+        code: `ret = recv(client, msg, (int)sizeof(msg) - 1, 0);
+if (ret == SOCKET_ERROR)
+{
+  fprintf(stderr, "recv() failed: %d\\n", WSAGetLastError());
+  break;
+}
+else if (ret == 0)
+{
+  printf("Client disconnected\\n");
+  break;
+}
+msg[ret] = '\\0';`, lang: 'c',
+      },
+      {
+        title: 'What breaks it',
+        text: [
+          'An empty line does. If you press Enter without typing anything, the client sends 0 bytes, so nothing leaves the computer. Then it waits for an answer, while the server is still waiting for a message. Both are stuck. Skipping empty lines before `send` would fix it.',
+          'The other limits are simpler: one client at a time, IPv4 only, Windows only, and no encryption, so it belongs on your own network and not on the internet.',
+        ],
+      },
+      {
+        title: 'Run it yourself',
+        text: ['You need Windows and GCC from MinGW. Build both programs, start the server, then start the client in a second window. To reach another computer, add its address and port: `.\\chat_client.exe 192.168.1.100 8080`.'],
+        code: `gcc -o chat_server.exe chat_server.c -lws2_32
+gcc -o chat_client.exe chat_client.c -lws2_32
+.\\chat_server.exe
+.\\chat_client.exe`, lang: 'powershell',
+      },
     ],
     notes: [
+      { title: 'Two small files', text: 'About 100 lines each for the server and the client. The only library is Winsock2, which comes with Windows.' },
       { title: 'Why it matters', text: 'Knowing sockets makes WebSockets, proxies and timeouts much easier to debug.' },
     ],
+    updated: '2026-12-30',
     keywords: ['TCP chat application in C', 'Winsock2 socket programming'],
   },
 ];
